@@ -35,7 +35,8 @@ fn enhance(root: Element) -> Nil {
   let status = make_status()
   list.each(all("[data-id]"), link(_, tip))
   list.each(all(".stack > code"), split_tags)
-  list.each(all(".stack .tag"), fn(tag) {
+  list.each(all("h2.work-section"), split_tags)
+  list.each(all(".tag"), fn(tag) {
     let name = element.text_content(tag)
     element.add_event_listener(tag, "click", fn(_) {
       toggle_filter(tag, ByTag(name), status)
@@ -152,18 +153,26 @@ type Filter {
   ByMark(mark: String, label: String)
 }
 
-/// Split a tag like `[Haskell, Z3]` into one clickable span per technology.
-fn split_tags(code: Element) -> Nil {
-  let names =
-    element.text_content(code)
-    |> string.drop_start(1)
-    |> string.drop_end(1)
-    |> string.split(", ")
-  let spans =
-    names
-    |> list.map(fn(name) { "<span class=\"tag\">" <> name <> "</span>" })
-    |> string.join(", ")
-  element.set_inner_html(code, "[" <> spans <> "]")
+/// Split a tag like `[Haskell, Z3]`, on its own in a `.stack` code span or at
+/// the end of a section heading, into one clickable span per technology. An
+/// element with children, like the Blockscope heading with its link, is left
+/// alone since its text alone could not rebuild it.
+fn split_tags(el: Element) -> Nil {
+  let text = element.text_content(el)
+  case first(el, "*"), string.split_once(text, "[") {
+    Error(Nil), Ok(#(before, rest)) -> {
+      let spans =
+        rest
+        |> string.split("]")
+        |> list.first
+        |> result.unwrap("")
+        |> string.split(", ")
+        |> list.map(fn(name) { "<span class=\"tag\">" <> name <> "</span>" })
+        |> string.join(", ")
+      element.set_inner_html(el, before <> "[" <> spans <> "]")
+    }
+    _, _ -> Nil
+  }
 }
 
 /// The leader keys of the timeline rows: `$=full-time (`, `#=part-time (` and
@@ -220,7 +229,7 @@ fn keeps(filter: Filter, entry: Element) -> Bool {
   case filter {
     ByTag(name) -> list.contains(entry_tags(entry), name)
     ByMark(mark, _) ->
-      case element.query_selector(entry, "span > code:nth-of-type(2)") {
+      case first(entry, "span > code:nth-of-type(2)") {
         Ok(code) -> element.text_content(code) == mark
         Error(Nil) -> False
       }
@@ -240,7 +249,7 @@ fn entry_tags(entry: Element) -> List(String) {
     [] -> {
       let heading =
         element.closest(entry, "div.work-history")
-        |> result.try(element.query_selector(_, "h2.work-section"))
+        |> result.try(first(_, "h2.work-section"))
         |> result.map(element.text_content)
         |> result.unwrap("")
       case string.split_once(heading, "[") {
@@ -277,6 +286,13 @@ fn make_status() -> Element {
 
 fn all(selector: String) -> List(Element) {
   array.to_list(document.query_selector_all("#content-cv " <> selector))
+}
+
+/// The first descendant matching the selector. Not `element.query_selector`:
+/// plinth 0.11's binding of it returns a JavaScript `Error` object rather than
+/// a Gleam `Error` when nothing matches, so a `case` on it falls through.
+fn first(el: Element, selector: String) -> Result(Element, Nil) {
+  element.query_selector_all(el, selector) |> array.to_list |> list.first
 }
 
 fn data(el: Element, key: String) -> String {
