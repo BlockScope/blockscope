@@ -35,7 +35,6 @@ fn enhance(root: Element) -> Nil {
   let status = make_status()
   list.each(all("[data-id]"), link(_, tip))
   list.each(all(".stack > code"), split_tags)
-  list.each(all("h2.work-section"), split_tags)
   list.each(all(".tag"), fn(tag) {
     let name = element.text_content(tag)
     case list.any(all("li[data-id]"), keeps(ByTag(name), _)) {
@@ -160,26 +159,16 @@ type Filter {
   ByMark(mark: String, label: String)
 }
 
-/// Split a tag like `[Haskell, Z3]`, on its own in a `.stack` code span or at
-/// the end of a section heading, into one clickable span per technology. An
-/// element with children, like the Blockscope heading with its link, is left
-/// alone since its text alone could not rebuild it.
-fn split_tags(el: Element) -> Nil {
-  let text = element.text_content(el)
-  case first(el, "*"), string.split_once(text, "[") {
-    Error(Nil), Ok(#(before, rest)) -> {
-      let spans =
-        rest
-        |> string.split("]")
-        |> list.first
-        |> result.unwrap("")
-        |> string.split(", ")
-        |> list.map(fn(name) { "<span class=\"tag\">" <> name <> "</span>" })
-        |> string.join(", ")
-      element.set_inner_html(el, before <> "[" <> spans <> "]")
-    }
-    _, _ -> Nil
-  }
+/// Split a tag like `[Haskell, Z3]` into one clickable span per technology.
+fn split_tags(code: Element) -> Nil {
+  let spans =
+    element.text_content(code)
+    |> string.drop_start(1)
+    |> string.drop_end(1)
+    |> string.split(", ")
+    |> list.map(fn(name) { "<span class=\"tag\">" <> name <> "</span>" })
+    |> string.join(", ")
+  element.set_inner_html(code, "[" <> spans <> "]")
 }
 
 /// The leader keys of the timeline rows: `$=full-time (`, `#=part-time (` and
@@ -243,38 +232,17 @@ fn keeps(filter: Filter, entry: Element) -> Bool {
   }
 }
 
-/// An entry's technologies: its visible tag, or failing that the one in its
-/// section heading, as for the open source entries under
-/// `Open source, 2021 to now [Haskell, Makefile, Python]`; plus any listed
-/// in the entry's `data-tags`, which keeps the visible tag short.
+/// An entry's technologies: its visible tag plus any listed in its
+/// `data-tags`, which keeps the visible tag short.
 fn entry_tags(entry: Element) -> List(String) {
   let hidden = case data(entry, "tags") {
     "" -> []
     tags -> string.split(tags, ", ")
   }
-  let own =
+  let shown =
     element.query_selector_all(entry, ".tag")
     |> array.to_list
     |> list.map(element.text_content)
-  let shown = case own {
-    [_, ..] -> own
-    [] -> {
-      let heading =
-        element.closest(entry, "div.work-history")
-        |> result.try(first(_, "h2.work-section"))
-        |> result.map(element.text_content)
-        |> result.unwrap("")
-      case string.split_once(heading, "[") {
-        Ok(#(_, rest)) ->
-          rest
-          |> string.split("]")
-          |> list.first
-          |> result.unwrap("")
-          |> string.split(", ")
-        Error(Nil) -> []
-      }
-    }
-  }
   list.append(shown, hidden)
 }
 

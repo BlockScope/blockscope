@@ -1,26 +1,35 @@
 ---
 title: Phil de Joux - Software Engineer
 subtitle: Independent contractor since 2003, remote throughout. Active Cabal contributor since 2021.<br>
-    Functional programming (Haskell, F#), build tooling and scientific software.<br>
+    Functional programming, build tooling and scientific software.<br>
     Educated in computer graphics, mathematical modelling (BSc Hons) and three years of medicine.
 ---
+<p class="skills">
+<span class="stack"><code>[Haskell, F#, Elm, Dhall, Nix]</code></span>
+<span class="stack"><code>[C#, C++, Python, TypeScript]</code></span>
+<span class="stack"><code>[React, D3.js]</code></span>
+<span class="stack"><code>[PostgreSQL, Timescale, SQL Server]</code></span>
+<span class="stack"><code>[Makefile, LaTeX, AWS]</code></span>
+</p>
 <a href="/pdf/cv-phil-de-joux.pdf" role="button">`$> view --format=pdf`</a>  
 <a href="/cv/gleam/" role="button">`$> cv --interactive=gleam`</a>  
 <a href="/" role="button">`$> exit`</a>  
 <br/>
 <div class="work-history">
-<h2 class="work-section">↦ Open source, 2021 to now [Haskell, Makefile, Python]</h2>
+<h2 class="work-section">↦ Open source, 2021 to now</h2>
 <ul>
 <li data-id="cabal-2021-08">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
   [**Cabal**](https://github.com/haskell/cabal) ☞ 212 pull requests merged and
   110 reviewed.
+  <span class="stack">`[Haskell, Makefile, Python]`</span>
 </li>
 <li data-id="updo-2023-11">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2023–now`</span>
   [**Updo**](https://github.com/up-do/updo#readme) ☞ Regenerate
   [58 projects](https://github.com/up-do), configured with Updo, sometimes
   adding newer GHCs.
+  <span class="stack">`[Haskell, Dhall]`</span>
 </li>
 </ul>
 </div>
@@ -28,8 +37,7 @@ subtitle: Independent contractor since 2003, remote throughout. Active Cabal con
 <h2 class="work-section">↦ <a href="/">Blockscope</a>, independent contractor, 2003 to now, remote (&dollar; full-time, # part-time)</h2>
 <p class="work-intro">
 Between engagements: self-funded R&amp;D (†), open source, long climbing trips
-and thru-hikes.<br/>
-<span class="stack"><code>[Haskell, Dhall, Nix, F#, Elm, TypeScript, React, D3.js, C#, PostgreSQL, Timescale, SQL Server, AWS]</code></span>
+and thru-hikes.
 </p>
 <ul>
 <li data-id="fpcomplete-2025-01">
@@ -37,7 +45,7 @@ and thru-hikes.<br/>
   **FPComplete** (repeat client) ☞ Develop a new subsite for a Yesod web site.
   <span class="stack">`[Haskell]`</span>
 </li>
-<li data-id="fpcomplete-2022-07">
+<li data-id="fpcomplete-2022-07" data-tags="Dhall">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
   **FPComplete** ☞ Maintain a large Haskell codebase with
   [Updo](https://github.com/up-do/updo#readme), tooling I developed for
