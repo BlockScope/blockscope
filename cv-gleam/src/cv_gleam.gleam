@@ -38,9 +38,16 @@ fn enhance(root: Element) -> Nil {
   list.each(all("h2.work-section"), split_tags)
   list.each(all(".tag"), fn(tag) {
     let name = element.text_content(tag)
-    element.add_event_listener(tag, "click", fn(_) {
-      toggle_filter(tag, ByTag(name), status)
-    })
+    case list.any(all("li[data-id]"), keeps(ByTag(name), _)) {
+      True -> {
+        element.add_event_listener(tag, "click", fn(_) {
+          toggle_filter(tag, ByTag(name), status)
+        })
+        Nil
+      }
+      // A technology no entry is tagged with, so not a filter.
+      False -> add_class(tag, "is-none")
+    }
   })
   list.each(leader_keys(), fn(key) {
     let text = element.text_content(key)
@@ -236,15 +243,20 @@ fn keeps(filter: Filter, entry: Element) -> Bool {
   }
 }
 
-/// An entry's technologies: its own tag, or failing that the one in its
+/// An entry's technologies: its visible tag, or failing that the one in its
 /// section heading, as for the open source entries under
-/// `Open source, 2021 to now [Haskell, Makefile, Python]`.
+/// `Open source, 2021 to now [Haskell, Makefile, Python]`; plus any listed
+/// in the entry's `data-tags`, which keeps the visible tag short.
 fn entry_tags(entry: Element) -> List(String) {
+  let hidden = case data(entry, "tags") {
+    "" -> []
+    tags -> string.split(tags, ", ")
+  }
   let own =
     element.query_selector_all(entry, ".tag")
     |> array.to_list
     |> list.map(element.text_content)
-  case own {
+  let shown = case own {
     [_, ..] -> own
     [] -> {
       let heading =
@@ -263,6 +275,7 @@ fn entry_tags(entry: Element) -> List(String) {
       }
     }
   }
+  list.append(shown, hidden)
 }
 
 /// A status line under the timeline, in the style of the chart, that names
