@@ -9,9 +9,11 @@
     "typeface-et-book": "^0.0.2"
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "sass": "^1.77.4"
   },
   "scripts": {
-    "style": "sass app.sass:css/app.css --load-path ./node_modules"
+    "style": "sass app.sass:css/app.css --load-path ./node_modules",
+    "cv:gleam": "cd cv-gleam && gleam build --target javascript && cd .. && esbuild cv-gleam/entry.mjs --bundle --format=esm --minify --outfile=js/cv-gleam.js"
   }
 }

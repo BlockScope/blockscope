@@ -9,6 +9,21 @@
 > sass app.sass:css/app.css --load-path ./node_modules
 ```
 
+### The interactive CV
+
+The CV at `/cv` is plain HTML from `static/cv.md`. Its interactive variants
+are the same page with a script added, one per language, at `/cv/<name>`
+(see `cvVariants` in `site.hs`). The first is Gleam, in `cv-gleam/`, compiled
+to JavaScript and bundled into `js/cv-gleam.js`:
+
+```
+> pnpm run cv:gleam
+```
+
+Run it before `stack exec site build`, as `js/` is not committed. The timeline
+markup the script works on is generated in the job-prospects repo by
+`scripts/cv_timeline.py --format html`.
+
 ### Watching
 
 ```

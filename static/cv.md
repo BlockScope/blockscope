@@ -5,17 +5,18 @@ subtitle: Independent contractor since 2003, remote throughout. Active Cabal con
     Educated in computer graphics, mathematical modelling (BSc Hons) and three years of medicine.
 ---
 <a href="/pdf/cv-phil-de-joux.pdf" role="button">`$> view --format=pdf`</a>  
+<a href="/cv/gleam/" role="button">`$> cv --interactive=gleam`</a>  
 <a href="/" role="button">`$> exit`</a>  
 <br/>
 <div class="work-history">
 <h2 class="work-section">↦ Open source, 2021 to now [Haskell, Makefile, Python]</h2>
 <ul>
-<li>
+<li data-id="cabal-2021-08">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
   [**Cabal**](https://github.com/haskell/cabal) ☞ 212 pull requests merged and
   110 reviewed.
 </li>
-<li>
+<li data-id="updo-2023-11">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2023–now`</span>
   [**Updo**](https://github.com/up-do/updo#readme) ☞ Regenerate
   [58 projects](https://github.com/up-do), configured with Updo, sometimes
@@ -31,36 +32,36 @@ and thru-hikes.<br/>
 <span class="stack"><code>[Haskell, Dhall, Nix, F#, Elm, TypeScript, React, D3.js, C#, PostgreSQL, Timescale, SQL Server, AWS]</code></span>
 </p>
 <ul>
-<li>
+<li data-id="fpcomplete-2025-01">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
   **FPComplete** (repeat client) ☞ Develop a new subsite for a Yesod web site.
   <span class="stack">`[Haskell]`</span>
 </li>
-<li>
+<li data-id="fpcomplete-2022-07">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
   **FPComplete** ☞ Maintain a large Haskell codebase with
   [Updo](https://github.com/up-do/updo#readme), tooling I developed for
   generating projects and progressive upgrading.
   <span class="stack">`[Haskell]`</span>
 </li>
-<li>
+<li data-id="blobs-2021-12">
   <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
   [**Plugins for Blobs**](https://github.com/BlockScope/plugins-for-blobs)
   ☞ Type check units of measure with SMT solving.
   <span class="stack">`[Haskell, Z3]`</span>
 </li>
-<li>
+<li data-id="cit-2021-06">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** (repeat client) ☞ Review
   [SAFE Stack](https://safe-stack.github.io/) training slides and labs.
   <span class="stack">`[F#]`</span>
 </li>
-<li>
+<li data-id="cit-2021-02">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** ☞ Prototype an ultrasound diagnostics app.
   <span class="stack">`[F#]`</span>
 </li>
-<li>
+<li data-id="flaretiming-2017-04">
   <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
   [**Flare Timing**](http://www.flaretiming.com) ☞ Develop the
   [reference](https://github.com/GlideAngle/flare-timing#readme)
@@ -71,7 +72,7 @@ and thru-hikes.<br/>
   interpretation.
   <span class="stack">`[Haskell, Reflex, LaTeX]`</span>
 </li>
-<li>
+<li data-id="aqualinc-2014-02">
   <span class="aqualinc">`A` `$` ▩ </span><span class="date">`2014–2017`</span>
   [**Aqualinc Research**](http://www.aqualinc.co.nz) monitoring regulated
   water take and pollutant discharge ☞ Design a schema and migrate data. Cache
@@ -80,18 +81,18 @@ and thru-hikes.<br/>
   alert-band plots and PDF reports.
   <span class="stack">`[F#, D3.js, LaTeX]`</span>
 </li>
-<li>
+<li data-id="cactus-2012-08">
   <span class="cactus">`C` `#` ▩ </span><span class="date">`2012–2013`</span>
   [**Cactus**](https://www.cactusoutdoor.co.nz/) ☞ Scope upgrading a
   production planning system for factory operations.
   <span class="stack">`[C#]`</span>
 </li>
-<li>
+<li data-id="tagly-2012-07">
   <span class="tagly">`G` `$` ▩ </span><span class="date">`2012`</span>
   **Tagly** ☞ Develop server and browser components of a live feed.
   <span class="stack">`[F#]`</span>
 </li>
-<li>
+<li data-id="apress-2012-06">
   <span class="apress">`P` `#` ▩ </span><span class="date">`2012–2015`</span>
   [**Apress**](https://www.apress.com) (repeat client) Expert F# books ☞
   Technical review of editions
@@ -99,12 +100,12 @@ and thru-hikes.<br/>
   [4](https://www.apress.com/us/book/9781484207413).
   <span class="stack">`[F#]`</span>
 </li>
-<li>
+<li data-id="travieo-2011-08">
   <span class="travieo">`V` `#` ▩ </span><span class="date">`2011–2015`</span>
   [**Travieo**](http://www.travieo.com) ☞ Develop a travel booking website.
   <span class="stack">`[F#]`</span>
 </li>
-<li>
+<li data-id="croplogic-2008-01">
   <span class="croplogic">`L` `$` ▩ </span><span class="date">`2008–2011`</span>
   **CropLogic** (via ASP Design, repeat client) ☞ Port and tune a discrete
   event simulation crop model with scientists. Ingest weather data. Develop a
@@ -112,19 +113,19 @@ and thru-hikes.<br/>
   get predicted yields from async model runs. Later listed on the ASX.
   <span class="stack">`[C#, WPF]`</span>
 </li>
-<li>
+<li data-id="waimak-2007-12">
   <span class="waimak">`D` `#` ▩ </span><span class="date">`2007–2011`</span>
   [**WDC**](http://www.waimakariri.govt.nz) (via ASP Design) ☞ Automate
   public submissions and hearing scheduling.
   <span class="stack">`[C#]`</span>
 </li>
-<li>
+<li data-id="nutricentre-2003-07">
   <span class="nutricentre">`N` `$` ▩ </span><span class="date">`2003–2008`</span>
   **NutriCentre** (via ASP Design) ☞ Develop the Tesco-owned health retailer's
   online store.
   <span class="stack">`[C#]`</span>
 </li>
-<li>
+<li data-id="niwa-2003-06">
   <span class="niwa">`W` `#` ▩ </span><span class="date">`2003–2007`</span>
   [**NIWA**](http://www.niwa.co.nz) ☞ Develop
   [EDENZ](https://niwa.co.nz/lakes/freshwater-update/no24-2007/edenz-accessing-historical-data),
@@ -139,14 +140,14 @@ and thru-hikes.<br/>
 <a href="http://www.trimble.com"><strong>Trimble</strong></a>, then video
 search, security and asm-to-C migration products.
 </p>
-<pre class="timeline"><code><span class="date">†=self-funded (</span><span class="flaretiming">Δ</span><span class="cabal">λ</span><span class="blobs">β</span><span class="date">)</span>                                                           <span class="tl cabal" style="width:22ch"></span>
-<span class="date">†</span>                                                            <span class="tl flaretiming" style="width:15ch"></span>   <span class="tl blobs" style="width:2ch"></span>
-<span class="date">$=full-time (</span><span class="nutricentre">N</span><span class="croplogic">L</span><span class="tagly">G</span><span class="aqualinc">A</span><span class="cit">C</span><span class="fpcomplete">U</span><span class="fpcomplete">Y</span><span class="date">)</span>   <span class="tl croplogic" style="width:15ch"></span>
-<span class="date">$</span>     <span class="tl nutricentre" style="width:20ch"></span>                <span class="tl tagly" style="width:2ch"></span>    <span class="tl aqualinc" style="width:14ch"></span>              <span class="tl cit" style="width:1ch"></span><span class="tl cit" style="width:3ch"></span>  <span class="tl fpcomplete" style="width:5ch"></span>     <span class="tl fpcomplete" style="width:2ch"></span>
-<span class="date">#=part-time (</span><span class="niwa">W</span><span class="waimak">D</span><span class="travieo">V</span><span class="apress">P</span><span class="cactus">C</span><span class="date">)</span>                       <span class="tl cactus" style="width:3ch"></span>
-<span class="date">#</span>                                     <span class="tl travieo" style="width:18ch"></span>
-<span class="date">#</span>    <span class="tl niwa" style="width:18ch"></span><span class="tl waimak" style="width:15ch"></span>   <span class="tl apress" style="width:15ch"></span>
-<span class="tl trip" style="width:1ch"></span><span class="date">=long trip</span>                                                            <span class="tl trip" style="width:2ch"></span>     <span class="tl trip" style="width:1ch"></span>        <span class="tl trip" style="width:1ch"></span> <span class="tl trip" style="width:1ch"></span>    <span class="tl trip" style="width:2ch"></span>
+<pre class="timeline"><code><span class="date">†=self-funded (</span><span class="flaretiming" data-id="flaretiming-2017-04">Δ</span><span class="cabal" data-id="cabal-2021-08">λ</span><span class="blobs" data-id="blobs-2021-12">β</span><span class="date">)</span>                                                           <span class="tl cabal" style="width:22ch" data-id="cabal-2021-08" data-label="Cabal" data-from="2021/08" data-to="now"></span>
+<span class="date">†</span>                                                            <span class="tl flaretiming" style="width:15ch" data-id="flaretiming-2017-04" data-label="Flare Timing" data-from="2017/04" data-to="2020/12"></span>   <span class="tl blobs" style="width:2ch" data-id="blobs-2021-12" data-label="Plugins for Blobs" data-from="2021/12" data-to="2022/03"></span>
+<span class="date">$=full-time (</span><span class="nutricentre" data-id="nutricentre-2003-07">N</span><span class="croplogic" data-id="croplogic-2008-01">L</span><span class="tagly" data-id="tagly-2012-07">G</span><span class="aqualinc" data-id="aqualinc-2014-02">A</span><span class="cit" data-id="cit-2021-02">C</span><span class="fpcomplete" data-id="fpcomplete-2022-07">U</span><span class="fpcomplete" data-id="fpcomplete-2025-01">Y</span><span class="date">)</span>   <span class="tl croplogic" style="width:15ch" data-id="croplogic-2008-01" data-label="CropLogic" data-from="2008/01" data-to="2011/08"></span>
+<span class="date">$</span>     <span class="tl nutricentre" style="width:20ch" data-id="nutricentre-2003-07" data-label="NutriCentre" data-from="2003/07" data-to="2008/05"></span>                <span class="tl tagly" style="width:2ch" data-id="tagly-2012-07" data-label="Tagly" data-from="2012/07" data-to="2012/12"></span>    <span class="tl aqualinc" style="width:14ch" data-id="aqualinc-2014-02" data-label="Aqualinc Research" data-from="2014/02" data-to="2017/04"></span>              <span class="tl cit" style="width:1ch" data-id="cit-2021-02" data-label="Compositional IT" data-from="2021/02" data-to="2021/03"></span><span class="tl cit" style="width:3ch" data-id="cit-2021-06" data-label="Compositional IT" data-from="2021/06" data-to="2021/10"></span>  <span class="tl fpcomplete" style="width:5ch" data-id="fpcomplete-2022-07" data-label="FPComplete" data-from="2022/07" data-to="2023/08"></span>     <span class="tl fpcomplete" style="width:2ch" data-id="fpcomplete-2025-01" data-label="FPComplete" data-from="2025/01" data-to="2025/06"></span>
+<span class="date">#=part-time (</span><span class="niwa" data-id="niwa-2003-06">W</span><span class="waimak" data-id="waimak-2007-12">D</span><span class="travieo" data-id="travieo-2011-08">V</span><span class="apress" data-id="apress-2012-06">P</span><span class="cactus" data-id="cactus-2012-08">C</span><span class="date">)</span>                       <span class="tl cactus" style="width:3ch" data-id="cactus-2012-08" data-label="Cactus" data-from="2012/08" data-to="2013/02"></span>
+<span class="date">#</span>                                     <span class="tl travieo" style="width:18ch" data-id="travieo-2011-08" data-label="Travieo" data-from="2011/08" data-to="2015/10"></span>
+<span class="date">#</span>    <span class="tl niwa" style="width:18ch" data-id="niwa-2003-06" data-label="NIWA" data-from="2003/06" data-to="2007/07"></span><span class="tl waimak" style="width:15ch" data-id="waimak-2007-12" data-label="WDC" data-from="2007/12" data-to="2011/04"></span>   <span class="tl apress" style="width:15ch" data-id="apress-2012-06" data-label="Apress" data-from="2012/06" data-to="2015/11"></span>
+<span class="tl trip" style="width:1ch"></span><span class="date">=long trip</span>                                                            <span class="tl trip" style="width:2ch" data-id="trip-2019-12" data-label="New Zealand" data-from="2019/12" data-to="2020/02"></span>     <span class="tl trip" style="width:1ch" data-id="trip-2021-09" data-label="Yosemite thru-hike" data-from="2021/09" data-to="2021/09"></span>        <span class="tl trip" style="width:1ch" data-id="trip-2023-10" data-label="Red River Gorge" data-from="2023/10" data-to="2023/10"></span> <span class="tl trip" style="width:1ch" data-id="trip-2024-04" data-label="Red River Gorge" data-from="2024/04" data-to="2024/04"></span>    <span class="tl trip" style="width:2ch" data-id="trip-2025-09" data-label="Out west, Canada and the US" data-from="2025/09" data-to="2025/12"></span>
 <span class="date">   -|---+---|---+---+---+---+---|---+---+---+---+---|---+---+---+---+---|---+---+---+---+---|---+---+-</span>
 <span class="date">          2005                2010                2015                2020                2025</span></code></pre>
 </div>

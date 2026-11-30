@@ -25,18 +25,22 @@ import Hakyll (
     fromCapture,
     fromFilePath,
     fromGlob,
+    getMetadata,
     gsubRoute,
     hakyllWith,
     idRoute,
     listField,
     loadAll,
     loadAndApplyTemplate,
+    loadSnapshotBody,
+    lookupString,
     makeItem,
     match,
     pandocCompilerWith,
     recentFirst,
     relativizeUrls,
     route,
+    saveSnapshot,
     setExtension,
     tagsFieldWith,
     templateCompiler,
@@ -101,9 +105,34 @@ mkStatic template = do
 
     compile $ do
         pandoc nullSyntaxes
+            >>= saveSnapshot "body"
             >>= loadAndApplyTemplate "templates/about.html" postCtx
             >>= loadAndApplyTemplate (fromFilePath $ template <.> ".html") postCtx
             >>= relativizeUrls
+
+-- | The interactive CVs: the same page as the plain CV with a script added,
+-- one per language the script is written in, each at cv/<name>/index.html.
+cvVariants :: [(String, String)]
+cvVariants = [("gleam", "/js/cv-gleam.js")]
+
+cvVariant :: (String, String) -> Rules ()
+cvVariant (name, script) =
+    create [fromFilePath $ "cv" </> name </> "index.html"] $ do
+        route idRoute
+        compile $ do
+            meta <- getMetadata "static/cv.md"
+            let fromMeta k = maybe mempty (constField k) (lookupString k meta)
+                ctx =
+                    constField "script" script
+                        <> constField "variant" name
+                        <> fromMeta "title"
+                        <> fromMeta "subtitle"
+                        <> postCtx
+            loadSnapshotBody "static/cv.md" "body"
+                >>= makeItem
+                >>= loadAndApplyTemplate "templates/about.html" ctx
+                >>= loadAndApplyTemplate "templates/cv.html" ctx
+                >>= relativizeUrls
 
 mkArticle :: Identifier -> Syntaxes -> Context String -> Compiler (Item String)
 mkArticle articleTemplate syntaxes ctx =
@@ -184,6 +213,7 @@ main = do
         match "static/b.md" $ mkStatic "templates/blockscope"
         match "static/p.md" $ mkStatic "templates/philderbeast"
         match "static/cv.md" $ mkStatic "templates/cv"
+        mapM_ cvVariant cvVariants
 
         match "static/projects/uom.md" $ do
             route . customRoute $ const "projects/uom/index.html"

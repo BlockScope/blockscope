@@ -1,0 +1,299 @@
+//// Progressive enhancement of the CV at blockscope.com/cv/gleam: the page is
+//// the same HTML as /cv, and this script links the timeline blocks, their key
+//// letters and the work entries, shows the exact months of a block on hover,
+//// and filters the entries by technology or by kind of engagement.
+////
+//// Everything the script needs is in the markup: `data-id` ties a block, its
+//// key letter and its entry together, and `data-label`, `data-from` and
+//// `data-to` carry what the tooltip shows. State lives in CSS classes:
+//// `is-lit` and `is-dim` while hovering, `is-on` on the active filter control,
+//// `is-hidden` on entries the filter drops and `is-off` on their blocks.
+
+import gleam/float
+import gleam/int
+import gleam/javascript/array
+import gleam/list
+import gleam/result
+import gleam/string
+import plinth/browser/document
+import plinth/browser/dom_rect
+import plinth/browser/dom_token_list
+import plinth/browser/element.{type Element}
+import plinth/browser/event
+import plinth/browser/window
+
+pub fn main() -> Nil {
+  case document.query_selector("#content-cv") {
+    Error(Nil) -> Nil
+    Ok(root) -> enhance(root)
+  }
+}
+
+fn enhance(root: Element) -> Nil {
+  add_class(root, "is-interactive")
+  let tip = make_tip()
+  let status = make_status()
+  list.each(all("[data-id]"), link(_, tip))
+  list.each(all(".stack > code"), split_tags)
+  list.each(all(".stack .tag"), fn(tag) {
+    let name = element.text_content(tag)
+    element.add_event_listener(tag, "click", fn(_) {
+      toggle_filter(tag, ByTag(name), status)
+    })
+  })
+  list.each(leader_keys(), fn(key) {
+    let text = element.text_content(key)
+    let mark = string.slice(text, 0, 1)
+    let label = text |> string.split(" (") |> list.first |> result.unwrap(text)
+    add_class(key, "tl-key")
+    element.add_event_listener(key, "click", fn(_) {
+      toggle_filter(key, ByMark(mark, label), status)
+    })
+  })
+  document.add_event_listener("keydown", fn(ev) {
+    case event.key(ev) {
+      "Escape" -> clear_filter(status)
+      _ -> Nil
+    }
+  })
+}
+
+// Linked highlighting and jumping -------------------------------------------
+
+fn link(el: Element, tip: Element) -> Nil {
+  let id = data(el, "id")
+  let is_block = element.matches(el, ".tl")
+  let is_entry = element.matches(el, "li")
+  element.add_event_listener(el, "mouseenter", fn(_) {
+    light(id)
+    case is_block {
+      True -> show_tip(tip, el)
+      False -> Nil
+    }
+  })
+  element.add_event_listener(el, "mouseleave", fn(_) {
+    unlight()
+    hide_tip(tip)
+  })
+  case is_entry {
+    True -> Nil
+    False -> {
+      element.add_event_listener(el, "click", fn(_) { jump_to(id) })
+      Nil
+    }
+  }
+}
+
+/// Light everything sharing the id and dim the rest.
+fn light(id: String) -> Nil {
+  list.each(all("[data-id]"), fn(other) {
+    case data(other, "id") == id {
+      True -> add_class(other, "is-lit")
+      False -> add_class(other, "is-dim")
+    }
+  })
+}
+
+fn unlight() -> Nil {
+  list.each(all("[data-id]"), fn(other) {
+    remove_class(other, "is-lit")
+    remove_class(other, "is-dim")
+  })
+}
+
+fn jump_to(id: String) -> Nil {
+  case document.query_selector("#content-cv li[data-id=\"" <> id <> "\"]") {
+    Ok(entry) -> element.scroll_into_view(entry)
+    Error(Nil) -> Nil
+  }
+}
+
+// Tooltip with the exact months ---------------------------------------------
+
+fn make_tip() -> Element {
+  let tip = document.create_element("div")
+  element.set_attribute(tip, "class", "tl-tip")
+  element.set_attribute(tip, "style", "display:none")
+  element.append_child(document.body(), tip)
+  tip
+}
+
+fn show_tip(tip: Element, block: Element) -> Nil {
+  let from = data(block, "from")
+  let to = data(block, "to")
+  let when = case from == to {
+    True -> from
+    False -> from <> "–" <> to
+  }
+  element.set_text_content(tip, data(block, "label") <> " " <> when)
+  let rect = element.get_bounding_client_rect(block)
+  let win = window.self()
+  let left = dom_rect.x(rect) +. int.to_float(window.scroll_x(win))
+  let top =
+    dom_rect.y(rect)
+    +. dom_rect.height(rect)
+    +. int.to_float(window.scroll_y(win))
+    +. 4.0
+  element.set_attribute(tip, "style", "left:" <> px(left) <> ";top:" <> px(top))
+}
+
+fn hide_tip(tip: Element) -> Nil {
+  element.set_attribute(tip, "style", "display:none")
+}
+
+fn px(x: Float) -> String {
+  float.to_string(x) <> "px"
+}
+
+// Filtering by technology tag or by kind of engagement ----------------------
+
+type Filter {
+  ByTag(String)
+  ByMark(mark: String, label: String)
+}
+
+/// Split a tag like `[Haskell, Z3]` into one clickable span per technology.
+fn split_tags(code: Element) -> Nil {
+  let names =
+    element.text_content(code)
+    |> string.drop_start(1)
+    |> string.drop_end(1)
+    |> string.split(", ")
+  let spans =
+    names
+    |> list.map(fn(name) { "<span class=\"tag\">" <> name <> "</span>" })
+    |> string.join(", ")
+  element.set_inner_html(code, "[" <> spans <> "]")
+}
+
+/// The leader keys of the timeline rows: `$=full-time (`, `#=part-time (` and
+/// `†=self-funded (`. The trips key starts with `=` and is not a filter.
+fn leader_keys() -> List(Element) {
+  all("pre.timeline span.date")
+  |> list.filter(fn(el) {
+    let text = element.text_content(el)
+    string.contains(text, "=") && !string.starts_with(text, "=")
+  })
+}
+
+fn toggle_filter(control: Element, filter: Filter, status: Element) -> Nil {
+  let was_on = element.matches(control, ".is-on")
+  clear_filter(status)
+  case was_on {
+    True -> Nil
+    False -> {
+      add_class(control, "is-on")
+      apply_filter(filter, status)
+    }
+  }
+}
+
+fn clear_filter(status: Element) -> Nil {
+  list.each(all(".is-on"), remove_class(_, "is-on"))
+  list.each(all("li[data-id]"), remove_class(_, "is-hidden"))
+  list.each(all("[data-id]"), remove_class(_, "is-off"))
+  element.set_text_content(status, "")
+  element.set_attribute(status, "style", "display:none")
+}
+
+fn apply_filter(filter: Filter, status: Element) -> Nil {
+  let entries = all("li[data-id]")
+  list.each(entries, fn(entry) {
+    set_class(entry, "is-hidden", !keeps(filter, entry))
+  })
+  let shown =
+    entries
+    |> list.filter(keeps(filter, _))
+    |> list.map(data(_, "id"))
+  list.each(all("pre.timeline [data-id]"), fn(el) {
+    set_class(el, "is-off", !list.contains(shown, data(el, "id")))
+  })
+  let label = case filter {
+    ByTag(name) -> name
+    ByMark(_, label) -> label
+  }
+  element.set_text_content(status, "showing " <> label <> " (Esc clears)")
+  element.remove_attribute(status, "style")
+}
+
+fn keeps(filter: Filter, entry: Element) -> Bool {
+  case filter {
+    ByTag(name) -> list.contains(entry_tags(entry), name)
+    ByMark(mark, _) ->
+      case element.query_selector(entry, "span > code:nth-of-type(2)") {
+        Ok(code) -> element.text_content(code) == mark
+        Error(Nil) -> False
+      }
+  }
+}
+
+/// An entry's technologies: its own tag, or failing that the one in its
+/// section heading, as for the open source entries under
+/// `Open source, 2021 to now [Haskell, Makefile, Python]`.
+fn entry_tags(entry: Element) -> List(String) {
+  let own =
+    element.query_selector_all(entry, ".tag")
+    |> array.to_list
+    |> list.map(element.text_content)
+  case own {
+    [_, ..] -> own
+    [] -> {
+      let heading =
+        element.closest(entry, "div.work-history")
+        |> result.try(element.query_selector(_, "h2.work-section"))
+        |> result.map(element.text_content)
+        |> result.unwrap("")
+      case string.split_once(heading, "[") {
+        Ok(#(_, rest)) ->
+          rest
+          |> string.split("]")
+          |> list.first
+          |> result.unwrap("")
+          |> string.split(", ")
+        Error(Nil) -> []
+      }
+    }
+  }
+}
+
+/// A status line under the timeline, in the style of the chart, that names
+/// the active filter. Hidden until one is on.
+fn make_status() -> Element {
+  let status = document.create_element("pre")
+  element.set_attribute(status, "class", "tl-status")
+  element.set_attribute(status, "style", "display:none")
+  case document.query_selector("#content-cv pre.timeline") {
+    Ok(timeline) ->
+      case element.parent_element(timeline) {
+        Ok(parent) -> element.append_child(parent, status)
+        Error(Nil) -> Nil
+      }
+    Error(Nil) -> Nil
+  }
+  status
+}
+
+// DOM helpers ---------------------------------------------------------------
+
+fn all(selector: String) -> List(Element) {
+  array.to_list(document.query_selector_all("#content-cv " <> selector))
+}
+
+fn data(el: Element, key: String) -> String {
+  element.dataset_get(el, key) |> result.unwrap("")
+}
+
+fn add_class(el: Element, name: String) -> Nil {
+  dom_token_list.add(element.class_list(el), array.from_list([name]))
+}
+
+fn remove_class(el: Element, name: String) -> Nil {
+  dom_token_list.remove(element.class_list(el), array.from_list([name]))
+}
+
+fn set_class(el: Element, name: String, on: Bool) -> Nil {
+  case on {
+    True -> add_class(el, name)
+    False -> remove_class(el, name)
+  }
+}

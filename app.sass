@@ -272,6 +272,43 @@ pre.timeline .tl
     vertical-align: -0.1em
     background: repeating-linear-gradient(90deg, currentColor 0 0.85ch, transparent 0.85ch 1ch)
 
+// States set by the interactive CV's script (cv-gleam and friends), which
+// links the timeline blocks, their key letters and the entries.
+#content-cv.is-interactive
+    .tl, .timeline [data-id], .stack > code, .tl-key
+        cursor: pointer
+    .is-dim, .is-off
+        opacity: 0.3
+    .is-hidden
+        display: none
+    li.is-lit
+        background: rgba(128, 128, 128, 0.12)
+    .tl.is-lit
+        outline: 1.5px solid currentColor
+        outline-offset: 1px
+    .timeline span.is-lit
+        text-decoration: underline
+    .stack > code.is-on, .tl-key.is-on
+        text-decoration: underline
+        font-weight: bold
+
+.tl-tip
+    position: absolute
+    z-index: 10
+    padding: 0.1em 0.5em
+    font-family: 'B612 Mono', monospace
+    font-size: 0.8rem
+    color: #fff
+    background: #333
+    border-radius: 0.3em
+    white-space: nowrap
+    pointer-events: none
+
+pre.tl-status
+    font-size: 0.9rem
+    color: $date
+    margin: 0
+
 p.cv-footer
     display: flex
     flex-wrap: wrap

@@ -47,3 +47,4 @@ css/
 *.tgz
 .yarn
 .vscode
+js/
