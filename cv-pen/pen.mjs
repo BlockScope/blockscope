@@ -195,9 +195,10 @@ export function layout(svg) {
 export function draw(svg, only) {
   const out = layout(svg);
   for (const g of svg.querySelectorAll('g[data-key]')) {
-    if (only && !only.some((c) => g.classList.contains(c))) continue;
-    const r = out[g.dataset.key];
+    const wanted = !only || only.some((c) => g.classList.contains(c));
+    const r = wanted && out[g.dataset.key];
     g.style.display = r ? '' : 'none';
+    if (!r) continue;
     for (const el of g.querySelectorAll('[data-pen]')) {
       const value = r && r[el.dataset.pen];
       const attr = el.tagName === 'text' ? 'transform' : 'd';

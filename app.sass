@@ -249,12 +249,14 @@ $skype: #00aff0
     color: inherit
     font-size: 0.85em
 
-// The plain CV at /cv reads like the PDF: skills as two lines of prose in the
-// header and no tags on the entries. The interactive variants, which the
-// template marks with has-script, show the tags instead, as the filters.
-#content-cv:not(.has-script)
-    .stack, p.skills
-        display: none
+// No tags on the entries, as in the PDF; the filter reads them from the
+// markup all the same. The plain CV at /cv has the skills as two lines of
+// prose in the header. The interactive variants, which the template marks
+// with has-script, show the skill groups instead, as the filter controls.
+#content-cv li .stack
+    display: none
+#content-cv:not(.has-script) p.skills
+    display: none
 #content-cv.has-script .skills-prose
     display: none
 
@@ -300,6 +302,9 @@ svg.pen
         stroke-dasharray: 1
         stroke-dashoffset: 1
         animation: pen-draw 0.9s ease-out 0.5s forwards
+    // A label not yet placed would sit at the origin.
+    text:not([transform])
+        display: none
     text
         fill: $pen
         font-family: 'Kalam', cursive

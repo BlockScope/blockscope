@@ -9,9 +9,9 @@ subtitle: >-
 <p class="skills">
 <span class="stack"><code>[Haskell, F#, Elm, Dhall, Nix]</code></span>
 <span class="stack"><code>[C#, C++, Python, TypeScript]</code></span>
-<span class="stack"><code>[React, D3.js]</code></span>
+<span class="stack"><code>[React, Reflex, D3.js, WPF]</code></span>
 <span class="stack"><code>[PostgreSQL, Timescale, SQL Server]</code></span>
-<span class="stack"><code>[Makefile, LaTeX, AWS]</code></span>
+<span class="stack"><code>[Makefile, LaTeX, Z3, AWS]</code></span>
 </p>
 <a href="/pdf/cv-phil-de-joux.pdf" role="button">`$> view --format=pdf`</a>  
 <a href="/pdf/cv-2-phil-de-joux.pdf" role="button">`$> view --format=pdf --pages=2`</a>  
