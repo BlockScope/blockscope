@@ -16,8 +16,8 @@ works without it:
   year-only dates leave out.
 - Click a technology in the skill groups under the header, or a row key such
   as `$=full-time`, to show only the matching entries. Esc or a second click
-  clears the filter. The entries' own `[tag]` lists stay in the markup for the
-  filter to read but are not shown, as in the PDF.
+  clears the filter. Each entry lists its technologies in a `data-tags`
+  attribute; nothing is shown on the entry, as in the PDF.
 - Hover an entry of a repeat client and its other engagements light with it,
   through a shared `data-client`. The PDF's repeat-client arrows are drawn in
   the right margin from `../cv-pen/pen.mjs` (aliased as `pen` by the build),

@@ -280,18 +280,13 @@ fn keeps(filter: Filter, entry: Element) -> Bool {
   }
 }
 
-/// An entry's technologies: its visible tag plus any listed in its
-/// `data-tags`, which keeps the visible tag short.
+/// An entry's technologies, listed in its `data-tags`. Nothing is shown on
+/// the entry itself, as in the PDF; the header groups are the controls.
 fn entry_tags(entry: Element) -> List(String) {
-  let hidden = case data(entry, "tags") {
+  case data(entry, "tags") {
     "" -> []
     tags -> string.split(tags, ", ")
   }
-  let shown =
-    element.query_selector_all(entry, ".tag")
-    |> array.to_list
-    |> list.map(element.text_content)
-  list.append(shown, hidden)
 }
 
 /// A status line under the timeline, in the style of the chart, that names

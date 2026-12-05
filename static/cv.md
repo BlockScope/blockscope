@@ -21,20 +21,18 @@ subtitle: >-
 <div class="work-history">
 <h2 class="work-section">↦ Open source, 2021 to now</h2>
 <ul>
-<li data-id="cabal-2021-08">
+<li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
   [**Cabal**](https://github.com/haskell/cabal) ☞ Maintainer. Most issues
   opened and pull requests merged of any contributor in each of the past two
   years, with 221 merged and 118 reviewed since 2021.
-  <span class="stack">`[Haskell, Makefile, Python]`</span>
 </li>
-<li data-id="updo-2023-07">
+<li data-id="updo-2023-07" data-tags="Haskell, Dhall">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2022–now`</span>
   [**Updo**](https://github.com/up-do/updo#readme) ☞ My Haskell project
   generator, begun at FPComplete. Since the 1.0 release, converted
   [21 forked projects](https://github.com/up-do) to it to learn how it should
   generalise for version 2.0.
-  <span class="stack">`[Haskell, Dhall]`</span>
 </li>
 </ul>
 </div>
@@ -45,36 +43,31 @@ Between engagements: self-funded R&amp;D (†), open source, long climbing trips
 and thru-hikes.
 </p>
 <ul>
-<li data-id="fpcomplete-2025-01" data-client="fpcomplete">
+<li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
   **FPComplete** <span class="pen-text">(repeat client)</span> ☞ Develop a new subsite for a Yesod web site.
-  <span class="stack">`[Haskell]`</span>
 </li>
-<li data-id="fpcomplete-2022-07" data-tags="Dhall" data-client="fpcomplete">
+<li data-id="fpcomplete-2022-07" data-client="fpcomplete" data-tags="Haskell, Dhall">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
   **FPComplete** ☞ Maintain a large Haskell codebase with
   [Updo](https://github.com/up-do/updo#readme), tooling I developed for
   generating projects and progressive upgrading.
-  <span class="stack">`[Haskell]`</span>
 </li>
-<li data-id="blobs-2021-12">
+<li data-id="blobs-2021-12" data-tags="Haskell, Z3">
   <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
   [**Plugins for Blobs**](https://github.com/BlockScope/plugins-for-blobs)
   ☞ Type check units of measure with SMT solving in Z3.
-  <span class="stack">`[Haskell, Z3]`</span>
 </li>
-<li data-id="cit-2021-06" data-client="cit">
+<li data-id="cit-2021-06" data-client="cit" data-tags="F#">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** <span class="pen-text">(repeat client)</span> ☞ Review
   [SAFE Stack](https://safe-stack.github.io/) training slides and labs.
-  <span class="stack">`[F#]`</span>
 </li>
-<li data-id="cit-2021-02" data-client="cit">
+<li data-id="cit-2021-02" data-client="cit" data-tags="F#">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** ☞ Prototype an ultrasound diagnostics app.
-  <span class="stack">`[F#]`</span>
 </li>
-<li data-id="flaretiming-2017-04">
+<li data-id="flaretiming-2017-04" data-tags="Haskell, Reflex, LaTeX">
   <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
   [**Flare Timing**](http://www.flaretiming.com) ☞ Develop the
   [reference](https://github.com/GlideAngle/flare-timing#readme)
@@ -83,40 +76,34 @@ and thru-hikes.
   flight competitions, raising
   [49 questions](https://github.com/GlideAngle/CIVL-GAP/issues) on their
   interpretation.
-  <span class="stack">`[Haskell, Reflex, LaTeX]`</span>
 </li>
-<li data-id="aqualinc-2014-02">
+<li data-id="aqualinc-2014-02" data-tags="F#, D3.js, LaTeX">
   <span class="aqualinc">`A` `$` ▩ </span><span class="date">`2014–2017`</span>
   [**Aqualinc Research**](http://www.aqualinc.co.nz) monitoring regulated
   water take and pollutant discharge ☞ Design a schema and migrate data.
   Expose web services over relational and time series data. Build web apps
   for admins and farmers with D3.js alert-band plots and PDF reports.
-  <span class="stack">`[F#, D3.js, LaTeX]`</span>
 </li>
-<li data-id="cactus-2012-08">
+<li data-id="cactus-2012-08" data-tags="C#">
   <span class="cactus">`C` `#` ▩ </span><span class="date">`2012–2013`</span>
   [**Cactus**](https://www.cactusoutdoor.co.nz/) ☞ Scope a production
   planning upgrade for the factory.
-  <span class="stack">`[C#]`</span>
 </li>
-<li data-id="tagly-2012-07">
+<li data-id="tagly-2012-07" data-tags="F#">
   <span class="tagly">`G` `$` ▩ </span><span class="date">`2012`</span>
   **Tagly** ☞ Develop server and browser components of a live feed.
-  <span class="stack">`[F#]`</span>
 </li>
-<li data-id="apress-2012-06">
+<li data-id="apress-2012-06" data-tags="F#">
   <span class="apress">`P` `#` ▩ </span><span class="date">`2012–2015`</span>
   [**Apress**](https://www.apress.com) <span class="pen-text">(repeat client)</span> ☞ Technical review
   of Expert F# editions [3](https://www.apress.com/us/book/9781430246503)
   and [4](https://www.apress.com/us/book/9781484207413).
-  <span class="stack">`[F#]`</span>
 </li>
-<li data-id="travieo-2011-08">
+<li data-id="travieo-2011-08" data-tags="F#">
   <span class="travieo">`V` `#` ▩ </span><span class="date">`2011–2015`</span>
   [**Travieo**](http://www.travieo.com) ☞ Develop a travel booking website.
-  <span class="stack">`[F#]`</span>
 </li>
-<li data-id="croplogic-2008-01" data-client="asp-design">
+<li data-id="croplogic-2008-01" data-client="asp-design" data-tags="C#, WPF">
   <span class="croplogic">`L` `$` ▩ </span><span class="date">`2008–2011`</span>
   **CropLogic** <span class="pen-text">(via ASP Design, repeat client)</span> ☞ Port and tune a crop
   simulation model with scientists. Ingest field and weather data from nine
@@ -124,26 +111,22 @@ and thru-hikes.
   them. Develop a website where growers set up soil, cultivar, irrigation and
   fertilizer and get predicted yields from async model runs, improving their
   water and nitrogen use. Later listed on the ASX.
-  <span class="stack">`[C#, WPF]`</span>
 </li>
-<li data-id="waimak-2007-12" data-client="asp-design">
+<li data-id="waimak-2007-12" data-client="asp-design" data-tags="C#">
   <span class="waimak">`D` `#` ▩ </span><span class="date">`2007–2011`</span>
   [**WDC**](http://www.waimakariri.govt.nz) <span class="pen-text">(via ASP Design)</span> ☞ Automate
   public submissions and hearing scheduling.
-  <span class="stack">`[C#]`</span>
 </li>
-<li data-id="nutricentre-2003-07" data-client="asp-design">
+<li data-id="nutricentre-2003-07" data-client="asp-design" data-tags="C#">
   <span class="nutricentre">`N` `$` ▩ </span><span class="date">`2003–2008`</span>
   **NutriCentre** <span class="pen-text">(via ASP Design)</span> ☞ Develop the Tesco-owned health retailer's
   online store.
-  <span class="stack">`[C#]`</span>
 </li>
-<li data-id="niwa-2003-06">
+<li data-id="niwa-2003-06" data-tags="C#">
   <span class="niwa">`W` `#` ▩ </span><span class="date">`2003–2007`</span>
   [**NIWA**](http://www.niwa.co.nz) ☞ Develop
   [EDENZ](https://niwa.co.nz/lakes/freshwater-update/no24-2007/edenz-accessing-historical-data),
   a website for publishing environmental time series data.
-  <span class="stack">`[C#]`</span>
 </li>
 </ul>
 </div>

@@ -244,17 +244,15 @@ $skype: #00aff0
     min-width: 9.5ch
     text-indent: 0
 
-// Technology tag at the end of a work entry.
+// The skill groups under the header.
 .stack > code
     color: inherit
     font-size: 0.85em
 
-// No tags on the entries, as in the PDF; the filter reads them from the
-// markup all the same. The plain CV at /cv has the skills as two lines of
-// prose in the header. The interactive variants, which the template marks
-// with has-script, show the skill groups instead, as the filter controls.
-#content-cv li .stack
-    display: none
+// The plain CV at /cv has the skills as two lines of prose in the header, as
+// in the PDF. The interactive variants, which the template marks with
+// has-script, show the skill groups instead, as the filter controls. The
+// entries carry their technologies in data-tags, nothing shown.
 #content-cv:not(.has-script) p.skills
     display: none
 #content-cv.has-script .skills-prose
