@@ -15,9 +15,12 @@ works without it:
 - Hover a block for a tooltip with the client and the exact months, which the
   year-only dates leave out.
 - Click a technology in the skill groups under the header, or a row key such
-  as `$=full-time`, to show only the matching entries. Esc or a second click
-  clears the filter. Each entry lists its technologies in a `data-tags`
-  attribute; nothing is shown on the entry, as in the PDF.
+  as `$=full-time`, to show only the matching entries. The active control
+  shows a red `×`, a red `$> clear --filter="…"` command appears first among
+  the buttons, and a status line under the timeline names the filter with a
+  `[× clear]`; clicking any of them, or pressing Esc, clears it. Each entry lists
+  its technologies in a `data-tags` attribute; nothing is shown on the entry,
+  as in the PDF.
 - Hover an entry of a repeat client and its other engagements light with it,
   through a shared `data-client`. The PDF's repeat-client arrows are drawn in
   the right margin from `../cv-pen/pen.mjs` (aliased as `pen` by the build),

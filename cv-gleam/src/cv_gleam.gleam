@@ -21,7 +21,7 @@ import gleam/string
 import plinth/browser/document
 import plinth/browser/dom_rect
 import plinth/browser/dom_token_list
-import plinth/browser/element.{type Element}
+import plinth/browser/element.{type Element, AfterEnd}
 import plinth/browser/event
 import plinth/browser/window
 
@@ -238,13 +238,18 @@ fn toggle_filter(control: Element, filter: Filter, status: Element) -> Nil {
     True -> Nil
     False -> {
       add_class(control, "is-on")
+      element.set_attribute(control, "title", "click again to clear")
       apply_filter(filter, status)
     }
   }
 }
 
 fn clear_filter(status: Element) -> Nil {
-  list.each(all(".is-on"), remove_class(_, "is-on"))
+  list.each(all(".is-on"), fn(control) {
+    remove_class(control, "is-on")
+    element.remove_attribute(control, "title")
+  })
+  list.each(all("a.tl-cmd"), element.set_attribute(_, "style", "display:none"))
   list.each(all("li[data-id]"), remove_class(_, "is-hidden"))
   list.each(all("[data-id]"), remove_class(_, "is-off"))
   element.set_text_content(status, "")
@@ -268,8 +273,18 @@ fn apply_filter(filter: Filter, status: Element) -> Nil {
     ByTag(name) -> name
     ByMark(_, label) -> label
   }
-  element.set_text_content(status, "showing " <> label <> " (Esc clears)")
+  element.set_inner_html(
+    status,
+    "showing " <> label <> " <span class=\"tl-clear\">[× clear]</span>",
+  )
   element.remove_attribute(status, "style")
+  list.each(all("a.tl-cmd"), fn(cmd) {
+    element.set_inner_html(
+      cmd,
+      "<code>$> clear --filter=\"" <> label <> "\"</code>",
+    )
+    element.remove_attribute(cmd, "style")
+  })
   redraw()
 }
 
@@ -294,11 +309,32 @@ fn entry_tags(entry: Element) -> List(String) {
 }
 
 /// A status line under the timeline, in the style of the chart, that names
-/// the active filter. Hidden until one is on.
+/// the active filter and clears it when clicked, and a `$> clear` command
+/// among the buttons under the skill groups that does the same. Both are
+/// hidden until a filter is on.
 fn make_status() -> Element {
   let status = document.create_element("pre")
   element.set_attribute(status, "class", "tl-status")
   element.set_attribute(status, "style", "display:none")
+  element.set_attribute(status, "title", "click to clear (Esc)")
+  element.add_event_listener(status, "click", fn(_) { clear_filter(status) })
+  case document.query_selector("#content-cv p.skills") {
+    Ok(skills) -> {
+      let cmd = document.create_element("a")
+      element.set_attribute(cmd, "class", "tl-cmd")
+      element.set_attribute(cmd, "role", "button")
+      element.set_attribute(cmd, "href", "#")
+      element.set_attribute(cmd, "style", "display:none")
+      element.set_attribute(cmd, "title", "show all entries (Esc)")
+      element.add_event_listener(cmd, "click", fn(ev) {
+        event.prevent_default(ev)
+        clear_filter(status)
+      })
+      let _ = element.insert_adjacent_element(skills, AfterEnd, cmd)
+      Nil
+    }
+    Error(Nil) -> Nil
+  }
   case document.query_selector("#content-cv pre.timeline") {
     Ok(timeline) ->
       case element.parent_element(timeline) {

@@ -372,6 +372,17 @@ pre.timeline .tl
     .tag.is-on, .tl-key.is-on
         text-decoration: underline
         font-weight: bold
+    // The header tags can grow a mark; the timeline keys sit in columns.
+    .tag.is-on::after
+        content: '\00a0×'
+        color: $pen
+        text-decoration: none
+        display: inline-block
+    // The clear command, first of the buttons while a filter is on.
+    a.tl-cmd
+        display: block
+        code
+            color: $pen
     .tag.is-none
         opacity: 0.5
         cursor: default
@@ -392,6 +403,11 @@ pre.tl-status
     font-size: 0.9rem
     color: $date
     margin: 0
+    cursor: pointer
+    .tl-clear
+        font-weight: bold
+    &:hover .tl-clear
+        text-decoration: underline
 
 p.cv-footer
     display: flex
