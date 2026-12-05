@@ -45,12 +45,12 @@ Between engagements: self-funded R&amp;D (†), open source, long climbing trips
 and thru-hikes.
 </p>
 <ul>
-<li data-id="fpcomplete-2025-01">
+<li data-id="fpcomplete-2025-01" data-client="fpcomplete">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
   **FPComplete** <span class="pen-text">(repeat client)</span> ☞ Develop a new subsite for a Yesod web site.
   <span class="stack">`[Haskell]`</span>
 </li>
-<li data-id="fpcomplete-2022-07" data-tags="Dhall">
+<li data-id="fpcomplete-2022-07" data-tags="Dhall" data-client="fpcomplete">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
   **FPComplete** ☞ Maintain a large Haskell codebase with
   [Updo](https://github.com/up-do/updo#readme), tooling I developed for
@@ -63,13 +63,13 @@ and thru-hikes.
   ☞ Type check units of measure with SMT solving in Z3.
   <span class="stack">`[Haskell, Z3]`</span>
 </li>
-<li data-id="cit-2021-06">
+<li data-id="cit-2021-06" data-client="cit">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** <span class="pen-text">(repeat client)</span> ☞ Review
   [SAFE Stack](https://safe-stack.github.io/) training slides and labs.
   <span class="stack">`[F#]`</span>
 </li>
-<li data-id="cit-2021-02">
+<li data-id="cit-2021-02" data-client="cit">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** ☞ Prototype an ultrasound diagnostics app.
   <span class="stack">`[F#]`</span>
@@ -116,7 +116,7 @@ and thru-hikes.
   [**Travieo**](http://www.travieo.com) ☞ Develop a travel booking website.
   <span class="stack">`[F#]`</span>
 </li>
-<li data-id="croplogic-2008-01">
+<li data-id="croplogic-2008-01" data-client="asp-design">
   <span class="croplogic">`L` `$` ▩ </span><span class="date">`2008–2011`</span>
   **CropLogic** <span class="pen-text">(via ASP Design, repeat client)</span> ☞ Port and tune a crop
   simulation model with scientists. Ingest field and weather data from nine
@@ -126,13 +126,13 @@ and thru-hikes.
   water and nitrogen use. Later listed on the ASX.
   <span class="stack">`[C#, WPF]`</span>
 </li>
-<li data-id="waimak-2007-12">
+<li data-id="waimak-2007-12" data-client="asp-design">
   <span class="waimak">`D` `#` ▩ </span><span class="date">`2007–2011`</span>
   [**WDC**](http://www.waimakariri.govt.nz) <span class="pen-text">(via ASP Design)</span> ☞ Automate
   public submissions and hearing scheduling.
   <span class="stack">`[C#]`</span>
 </li>
-<li data-id="nutricentre-2003-07">
+<li data-id="nutricentre-2003-07" data-client="asp-design">
   <span class="nutricentre">`N` `$` ▩ </span><span class="date">`2003–2008`</span>
   **NutriCentre** <span class="pen-text">(via ASP Design)</span> ☞ Develop the Tesco-owned health retailer's
   online store.
@@ -166,46 +166,47 @@ search, security and asm-to-C migration products.
 </div>
 
 ```{=html}
-<!-- Red-pen annotations, drawn by cv-pen with Datastar on the plain CV; see
-     cv-pen/README.md. Each group is one annotation placed by the entry ids. -->
+<!-- Red-pen annotations; see cv-pen/README.md. Each group is one annotation
+     placed by entry ids. Datastar binds the data-attr:* on the plain CV; the
+     Gleam CV draws the arrows itself through the data-pen fields. -->
 <svg class="pen" aria-hidden="true" data-signals:pen="{}"
      data-init="$pen = pen.layout(el)"
      data-on:resize__window__debounce.100ms="$pen = pen.layout(el)">
   <g class="pen-brace" data-key="haskell" data-from="fpcomplete-2025-01" data-to="flaretiming-2017-04" data-lane="1" data-seed="7">
-    <path pathLength="1" data-attr:d="$pen.haskell?.d" data-attr:stroke-width="$pen.haskell?.lw"/>
-    <text text-anchor="middle" data-attr:transform="$pen.haskell?.t">Haskell</text>
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.haskell?.d" data-attr:stroke-width="$pen.haskell?.lw"/>
+    <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.haskell?.t">Haskell</text>
   </g>
   <g class="pen-brace" data-key="fsharp" data-from="cit-2021-06" data-to="travieo-2011-08" data-lane="2" data-seed="11">
-    <path pathLength="1" data-attr:d="$pen.fsharp?.d" data-attr:stroke-width="$pen.fsharp?.lw"/>
-    <text text-anchor="middle" data-attr:transform="$pen.fsharp?.t">F#</text>
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.fsharp?.d" data-attr:stroke-width="$pen.fsharp?.lw"/>
+    <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.fsharp?.t">F#</text>
   </g>
   <g class="pen-brace" data-key="csharp" data-from="cactus-2012-08" data-to="niwa-2003-06" data-lane="1" data-seed="23">
-    <path pathLength="1" data-attr:d="$pen.csharp?.d" data-attr:stroke-width="$pen.csharp?.lw"/>
-    <text text-anchor="middle" data-attr:transform="$pen.csharp?.t">C#</text>
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.csharp?.d" data-attr:stroke-width="$pen.csharp?.lw"/>
+    <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.csharp?.t">C#</text>
   </g>
   <g class="pen-arrow" data-key="fpc" data-from="fpcomplete-2022-07" data-to="fpcomplete-2025-01" data-seed="5">
-    <path pathLength="1" data-attr:d="$pen.fpc?.d" data-attr:stroke-width="$pen.fpc?.lw"/>
-    <path pathLength="1" data-attr:d="$pen.fpc?.head" data-attr:stroke-width="$pen.fpc?.lw"/>
-    <text data-attr:transform="$pen.fpc?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.fpc?.d" data-attr:stroke-width="$pen.fpc?.lw"/>
+    <path pathLength="1" data-pen="head" data-attr:d="$pen.fpc?.head" data-attr:stroke-width="$pen.fpc?.lw"/>
+    <text data-pen="t" data-attr:transform="$pen.fpc?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
   </g>
   <g class="pen-arrow" data-key="cit" data-from="cit-2021-02" data-to="cit-2021-06" data-seed="13">
-    <path pathLength="1" data-attr:d="$pen.cit?.d" data-attr:stroke-width="$pen.cit?.lw"/>
-    <path pathLength="1" data-attr:d="$pen.cit?.head" data-attr:stroke-width="$pen.cit?.lw"/>
-    <text data-attr:transform="$pen.cit?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.cit?.d" data-attr:stroke-width="$pen.cit?.lw"/>
+    <path pathLength="1" data-pen="head" data-attr:d="$pen.cit?.head" data-attr:stroke-width="$pen.cit?.lw"/>
+    <text data-pen="t" data-attr:transform="$pen.cit?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
   </g>
   <g class="pen-arrow" data-key="apress" data-from="apress-2012-06" data-to="apress-2012-06" data-seed="17">
-    <path pathLength="1" data-attr:d="$pen.apress?.d" data-attr:stroke-width="$pen.apress?.lw"/>
-    <path pathLength="1" data-attr:d="$pen.apress?.head" data-attr:stroke-width="$pen.apress?.lw"/>
-    <text data-attr:transform="$pen.apress?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.apress?.d" data-attr:stroke-width="$pen.apress?.lw"/>
+    <path pathLength="1" data-pen="head" data-attr:d="$pen.apress?.head" data-attr:stroke-width="$pen.apress?.lw"/>
+    <text data-pen="t" data-attr:transform="$pen.apress?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
   </g>
   <g class="pen-arrow" data-key="asp" data-from="nutricentre-2003-07" data-to="croplogic-2008-01" data-seed="29">
-    <path pathLength="1" data-attr:d="$pen.asp?.d" data-attr:stroke-width="$pen.asp?.lw"/>
-    <path pathLength="1" data-attr:d="$pen.asp?.head" data-attr:stroke-width="$pen.asp?.lw"/>
-    <path pathLength="1" data-attr:d="$pen.asp?.star" data-attr:stroke-width="$pen.asp?.lw"/>
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.asp?.d" data-attr:stroke-width="$pen.asp?.lw"/>
+    <path pathLength="1" data-pen="head" data-attr:d="$pen.asp?.head" data-attr:stroke-width="$pen.asp?.lw"/>
+    <path pathLength="1" data-pen="star" data-attr:d="$pen.asp?.star" data-attr:stroke-width="$pen.asp?.lw"/>
   </g>
-  <g class="pen-note" data-key="aspnote" data-after="niwa-2003-06" data-seed="31">
-    <path pathLength="1" data-attr:d="$pen.aspnote?.star" data-attr:stroke-width="$pen.aspnote?.lw"/>
-    <text text-anchor="end" data-attr:transform="$pen.aspnote?.t">subcontracts for ASP Design</text>
+  <g class="pen-note" data-key="aspnote" data-for="asp" data-seed="31">
+    <path pathLength="1" data-pen="star" data-attr:d="$pen.aspnote?.star" data-attr:stroke-width="$pen.aspnote?.lw"/>
+    <text text-anchor="end" data-pen="t" data-attr:transform="$pen.aspnote?.t">subcontracts for ASP Design</text>
   </g>
 </svg>
 ```

@@ -3,8 +3,9 @@
 // with TikZ, here as SVG paths measured against the entries on the page.
 //
 // Datastar does the binding. The overlay <svg class="pen"> holds one <g> per
-// annotation, with data-key naming it and data-from, data-to, data-after,
-// data-lane and data-seed saying where it goes. `pen.layout(svg)` reads those
+// annotation, with data-key naming it and data-from, data-to, data-lane,
+// data-seed and, for the footnote, data-for saying where it goes and what it
+// belongs to. `pen.layout(svg)` reads those
 // and returns, per key, the path data and label transform, which data-attr
 // puts on the <path> and <text> inside the group. Each seed fixes the wobble
 // of its stroke, so every load draws the same hand.
@@ -129,9 +130,10 @@ export function layout(svg) {
     left: b.left - rb.left,
     right: b.right - rb.left,
   });
+  // An entry's box, or null when there is none or a filter has hidden it.
   const entry = (id) => {
     const li = root.querySelector(`li[data-id="${id}"]`);
-    if (!li) return null;
+    if (!li || li.offsetParent === null) return null;
     const b = rel(li.getBoundingClientRect());
     b.line = parseFloat(getComputedStyle(li).lineHeight) || 24;
     return b;
@@ -168,13 +170,43 @@ export function layout(svg) {
         out[key] = arrow(a.top + 0.5 * a.line, b.top + 0.5 * b.line, x, seed, labelled);
       }
     } else if (g.classList.contains('pen-note')) {
-      const a = entry(g.dataset.after);
+      // Only while the annotation it footnotes is drawn, and then under the
+      // last entry still showing, above the Earlier line.
+      if (g.dataset.for && !out[g.dataset.for]) continue;
+      const shown = [...root.querySelectorAll('div.work-history li[data-id]')]
+        .filter((li) => li.offsetParent !== null);
+      const a = shown.length ? entry(shown[shown.length - 1].dataset.id) : null;
       const next = root.querySelector('.work-earlier');
       if (!a || !next) continue;
       const gap = rel(next.getBoundingClientRect()).top;
       const text = g.querySelector('text');
       const width = text ? text.getComputedTextLength() : 0;
       out[key] = note(right + 14 * U, (a.bottom + gap) / 2 + 0.35 * a.line * 0.6, width, seed);
+    }
+  }
+  return out;
+}
+
+// Lay out and apply, for a page without Datastar: each element with a
+// data-pen names the field it takes, `d`, `head` or `star` for a path's data
+// and `t` for a label's transform. Only the groups with one of the given
+// classes are drawn; the rest are left blank. A group whose entries are
+// hidden is hidden with them.
+export function draw(svg, only) {
+  const out = layout(svg);
+  for (const g of svg.querySelectorAll('g[data-key]')) {
+    if (only && !only.some((c) => g.classList.contains(c))) continue;
+    const r = out[g.dataset.key];
+    g.style.display = r ? '' : 'none';
+    for (const el of g.querySelectorAll('[data-pen]')) {
+      const value = r && r[el.dataset.pen];
+      const attr = el.tagName === 'text' ? 'transform' : 'd';
+      if (value) {
+        el.setAttribute(attr, value);
+        if (attr === 'd') el.setAttribute('stroke-width', r.lw);
+      } else {
+        el.removeAttribute(attr);
+      }
     }
   }
   return out;

@@ -19,8 +19,11 @@ the `data-*` attributes of the `<svg class="pen">` overlay at the end of
 - `data-class:has-pen` on `#content-cv` (in `templates/cv.html`) switches the
   parentheticals off and the overlay on.
 
+`pen.draw(svg, classes)` does the same without Datastar, applying the fields
+named by `data-pen` attributes; the Gleam CV uses it for the arrows alone.
+
 Each `<g>` in the overlay is one annotation: `data-key` names it and
-`data-from`, `data-to` (entry `data-id`s), `data-after`, `data-lane` and
+`data-from`, `data-to` (entry `data-id`s), `data-lane` and
 `data-seed` place it. The seed fixes the wobble, so each stroke differs from
 the others but every load draws it the same. The geometry is `pen.mjs`, a
 port of `\langbrace`, `\again`, `\penstar` and `\pennote` from

@@ -14,7 +14,7 @@
   },
   "scripts": {
     "style": "sass app.sass:css/app.css --load-path ./node_modules",
-    "cv:gleam": "cd cv-gleam && gleam build --target javascript && cd .. && esbuild cv-gleam/entry.mjs --bundle --format=esm --minify --outfile=js/cv-gleam.js",
+    "cv:gleam": "cd cv-gleam && gleam build --target javascript && cd .. && esbuild cv-gleam/entry.mjs --bundle --alias:pen=./cv-pen/pen.mjs --format=esm --minify --outfile=js/cv-gleam.js",
     "cv:pen": "esbuild cv-pen/entry.mjs --bundle --format=esm --minify --outfile=js/cv-pen.js"
   }
 }

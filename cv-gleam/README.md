@@ -16,6 +16,10 @@ works without it:
   year-only dates leave out.
 - Click a technology in a `[tag]`, or a row key such as `$=full-time`, to show
   only the matching entries. Esc or a second click clears the filter.
+- Hover an entry of a repeat client and its other engagements light with it,
+  through a shared `data-client`. The PDF's repeat-client arrows are drawn in
+  the right margin from `../cv-pen/pen.mjs` (aliased as `pen` by the build),
+  and follow the filter: an arrow with a hidden end is hidden.
 
 Everything the script needs is in the markup. A `data-id` ties each block to
 its key letter and entry, and `data-label`, `data-from` and `data-to` carry the

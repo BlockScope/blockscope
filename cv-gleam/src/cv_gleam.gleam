@@ -8,6 +8,9 @@
 //// `data-to` carry what the tooltip shows. State lives in CSS classes:
 //// `is-lit` and `is-dim` while hovering, `is-on` on the active filter control,
 //// `is-hidden` on entries the filter drops and `is-off` on their blocks.
+//// Entries of one client share a `data-client` and light together, and the
+//// repeat-client arrows of the PDF are drawn in the right margin from the
+//// same geometry as the plain CV's, following the filter.
 
 import gleam/float
 import gleam/int
@@ -63,6 +66,26 @@ fn enhance(root: Element) -> Nil {
       _ -> Nil
     }
   })
+  add_class(root, "has-pen")
+  draw_arrows(root)
+  on_resize(fn() { draw_arrows(root) })
+}
+
+// The pen arrows ------------------------------------------------------------
+
+/// Draw the repeat-client arrows and footnote into the page's pen overlay,
+/// skipping any whose entries a filter has hidden.
+@external(javascript, "./pen_ffi.mjs", "draw_arrows")
+fn draw_arrows(root: Element) -> Nil
+
+@external(javascript, "./pen_ffi.mjs", "on_resize")
+fn on_resize(f: fn() -> Nil) -> Nil
+
+fn redraw() -> Nil {
+  case document.query_selector("#content-cv") {
+    Ok(root) -> draw_arrows(root)
+    Error(Nil) -> Nil
+  }
 }
 
 // Linked highlighting and jumping -------------------------------------------
@@ -91,14 +114,36 @@ fn link(el: Element, tip: Element) -> Nil {
   }
 }
 
-/// Light everything sharing the id and dim the rest.
+/// Light everything sharing the id, and the other engagements of the same
+/// client, and dim the rest. An arrow stays lit when it touches a lit entry.
 fn light(id: String) -> Nil {
+  let ids = kin(id)
   list.each(all("[data-id]"), fn(other) {
-    case data(other, "id") == id {
+    case list.contains(ids, data(other, "id")) {
       True -> add_class(other, "is-lit")
       False -> add_class(other, "is-dim")
     }
   })
+  list.each(all("svg.pen g[data-from]"), fn(arrow) {
+    let touches =
+      list.contains(ids, data(arrow, "from"))
+      || list.contains(ids, data(arrow, "to"))
+    set_class(arrow, "is-dim", !touches)
+  })
+}
+
+/// The ids of every entry of the same client as this one, itself included.
+fn kin(id: String) -> List(String) {
+  let client = case
+    document.query_selector("#content-cv li[data-id=\"" <> id <> "\"]")
+  {
+    Ok(entry) -> data(entry, "client")
+    Error(Nil) -> ""
+  }
+  case client {
+    "" -> [id]
+    _ -> all("li[data-client=\"" <> client <> "\"]") |> list.map(data(_, "id"))
+  }
 }
 
 fn unlight() -> Nil {
@@ -106,6 +151,7 @@ fn unlight() -> Nil {
     remove_class(other, "is-lit")
     remove_class(other, "is-dim")
   })
+  list.each(all("svg.pen g[data-from]"), remove_class(_, "is-dim"))
 }
 
 fn jump_to(id: String) -> Nil {
@@ -199,6 +245,7 @@ fn clear_filter(status: Element) -> Nil {
   list.each(all("[data-id]"), remove_class(_, "is-off"))
   element.set_text_content(status, "")
   element.set_attribute(status, "style", "display:none")
+  redraw()
 }
 
 fn apply_filter(filter: Filter, status: Element) -> Nil {
@@ -219,6 +266,7 @@ fn apply_filter(filter: Filter, status: Element) -> Nil {
   }
   element.set_text_content(status, "showing " <> label <> " (Esc clears)")
   element.remove_attribute(status, "style")
+  redraw()
 }
 
 fn keeps(filter: Filter, entry: Element) -> Bool {
