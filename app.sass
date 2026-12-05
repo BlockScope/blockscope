@@ -276,7 +276,8 @@ p.work-earlier
 @font-face
     font-family: 'Kalam'
     font-weight: 700
-    src: url('/font/Kalam-Bold.ttf') format('truetype')
+    // Subset to Basic Latin and the usual punctuation; see cv-pen/README.md.
+    src: url('/font/Kalam-Bold-latin.woff2') format('woff2')
     font-display: swap
 
 $pen: #c8102e

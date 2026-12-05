@@ -153,7 +153,7 @@ search, security and asm-to-C migration products.
      placed by entry ids. Datastar binds the data-attr:* on the plain CV; the
      Gleam CV draws the arrows itself through the data-pen fields. -->
 <svg class="pen" aria-hidden="true" data-signals:pen="{}"
-     data-init="$pen = pen.layout(el)"
+     data-init="$pen = pen.layout(el); document.fonts.ready.then(() => $pen = pen.layout(el))"
      data-on:resize__window__debounce.100ms="$pen = pen.layout(el)">
   <g class="pen-brace" data-key="haskell" data-from="fpcomplete-2025-01" data-to="flaretiming-2017-04" data-lane="1" data-seed="7">
     <path pathLength="1" data-pen="d" data-attr:d="$pen.haskell?.d" data-attr:stroke-width="$pen.haskell?.lw"/>

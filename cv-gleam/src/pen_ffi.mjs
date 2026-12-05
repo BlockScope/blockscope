@@ -9,6 +9,12 @@ export function draw_arrows(root) {
   if (svg) draw(svg, ["pen-arrow", "pen-note"]);
 }
 
+// The footnote's star sits where the label's text begins, measured in the
+// handwriting font, so draw again once the fonts are in.
+export function on_fonts(f) {
+  document.fonts.ready.then(f);
+}
+
 export function on_resize(f) {
   let timer;
   window.addEventListener("resize", () => {

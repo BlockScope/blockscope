@@ -68,6 +68,7 @@ fn enhance(root: Element) -> Nil {
   })
   add_class(root, "has-pen")
   draw_arrows(root)
+  on_fonts(fn() { draw_arrows(root) })
   on_resize(fn() { draw_arrows(root) })
 }
 
@@ -77,6 +78,9 @@ fn enhance(root: Element) -> Nil {
 /// skipping any whose entries a filter has hidden.
 @external(javascript, "./pen_ffi.mjs", "draw_arrows")
 fn draw_arrows(root: Element) -> Nil
+
+@external(javascript, "./pen_ffi.mjs", "on_fonts")
+fn on_fonts(f: fn() -> Nil) -> Nil
 
 @external(javascript, "./pen_ffi.mjs", "on_resize")
 fn on_resize(f: fn() -> Nil) -> Nil
