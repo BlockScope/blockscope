@@ -20,8 +20,15 @@ to JavaScript and bundled into `js/cv-gleam.js`:
 > pnpm run cv:gleam
 ```
 
-Run it before `stack exec site build`, as `js/` is not committed. The timeline
-markup the script works on is generated in the job-prospects repo by
+The plain CV at `/cv` has its own script, `cv-pen/`, which draws the red-pen
+annotations of the PDF with Datastar, bundled into `js/cv-pen.js`:
+
+```
+> pnpm run cv:pen
+```
+
+Run both before `stack exec site build`, as `js/` is not committed. The timeline
+markup the Gleam script works on is generated in the job-prospects repo by
 `scripts/cv_timeline.py --format html`.
 
 ### Watching

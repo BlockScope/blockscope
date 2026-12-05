@@ -9,12 +9,14 @@
         $partial("templates/favicon.html")$
         $if(script)$
         <script type="module" src="$script$"></script>
+        $else$
+        <script type="module" src="/js/cv-pen.js"></script>
         $endif$
     </head>
     <body id="body-cv">
         <div class="container">
             <div class="row">
-                <div id="content-cv"$if(script)$ class="has-script"$endif$>
+                <div id="content-cv"$if(script)$ class="has-script"$endif$ data-class:has-pen="$$pen.ok">
                     $body$
                     <hr/>
                     <footer>

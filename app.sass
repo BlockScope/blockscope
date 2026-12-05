@@ -269,6 +269,64 @@ p.work-intro,
 p.work-earlier
     margin-bottom: 0.5rem
 
+// Red-pen annotations on the plain CV, drawn into the overlay by cv-pen (see
+// cv-pen/README.md). Hidden, and the parentheticals they replace shown, until
+// the script sets has-pen, and on screens too narrow for margins. The paths
+// have pathLength=1, so the dash animation draws each stroke like a pen.
+@font-face
+    font-family: 'Kalam'
+    font-weight: 700
+    src: url('/font/Kalam-Bold.ttf') format('truetype')
+    font-display: swap
+
+$pen: #c8102e
+
+#content-cv
+    position: relative
+
+svg.pen
+    position: absolute
+    inset: 0
+    width: 100%
+    height: 100%
+    overflow: visible
+    pointer-events: none
+    visibility: hidden
+    path
+        fill: none
+        stroke: $pen
+        stroke-linecap: round
+        stroke-linejoin: round
+        stroke-dasharray: 1
+        stroke-dashoffset: 1
+        animation: pen-draw 0.9s ease-out 0.5s forwards
+    text
+        fill: $pen
+        font-family: 'Kalam', cursive
+        font-weight: 700
+        font-size: 0.85rem
+        opacity: 0
+        animation: pen-fade 0.5s ease-out 1.2s forwards
+
+@keyframes pen-draw
+    to
+        stroke-dashoffset: 0
+
+@keyframes pen-fade
+    to
+        opacity: 1
+
+// The plain page keeps margins for the pen whether or not the script has
+// run yet, so that the first measurement sees the final layout.
+@media (min-width: 992px)
+    #content-cv:not(.has-script)
+        padding-inline: 5.5rem
+    #content-cv.has-pen
+        svg.pen
+            visibility: visible
+        .pen-text
+            display: none
+
 // The one-line Earlier heading, set like the other section headings.
 p.work-earlier
     padding-left: 1.5rem
