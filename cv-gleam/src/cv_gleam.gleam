@@ -6,8 +6,9 @@
 //// Everything the script needs is in the markup: `data-id` ties a block, its
 //// key letter and its entry together, and `data-label`, `data-from` and
 //// `data-to` carry what the tooltip shows. State lives in CSS classes:
-//// `is-lit` and `is-dim` while hovering, `is-on` on the active filter control,
-//// `is-hidden` on entries the filter drops and `is-off` on their blocks.
+//// `is-lit` and `is-dim` while hovering and while a filter is on, so the
+//// filter's matches light the way a hovered client does, `is-on` on the
+//// active filter control and `is-hidden` on entries the filter drops.
 //// Anything with a `data-tags` is an entry to the filter, which takes in the
 //// Earlier line for C++.
 //// Entries of one client share a `data-client` and light together, and the
@@ -123,12 +124,16 @@ fn link(el: Element, tip: Element) -> Nil {
 /// Light everything sharing the id, and the other engagements of the same
 /// client, and dim the rest. An arrow stays lit when it touches a lit entry.
 fn light(id: String) -> Nil {
-  let ids = kin(id)
+  light_ids(kin(id))
+}
+
+/// Light these ids wherever they appear, entries, key letters and blocks, and
+/// dim everything else.
+fn light_ids(ids: List(String)) -> Nil {
   list.each(all("[data-id]"), fn(other) {
-    case list.contains(ids, data(other, "id")) {
-      True -> add_class(other, "is-lit")
-      False -> add_class(other, "is-dim")
-    }
+    let lit = list.contains(ids, data(other, "id"))
+    set_class(other, "is-lit", lit)
+    set_class(other, "is-dim", !lit)
   })
   list.each(all("svg.pen g[data-from]"), fn(arrow) {
     let touches =
@@ -152,12 +157,25 @@ fn kin(id: String) -> List(String) {
   }
 }
 
+/// Back to the resting state: nothing lit, unless a filter is on, in which
+/// case its matches are lit again.
 fn unlight() -> Nil {
   list.each(all("[data-id]"), fn(other) {
     remove_class(other, "is-lit")
     remove_class(other, "is-dim")
   })
   list.each(all("svg.pen g[data-from]"), remove_class(_, "is-dim"))
+  case all(".is-on") {
+    [] -> Nil
+    _ -> light_ids(filtered_ids())
+  }
+}
+
+/// The ids of the entries a filter has kept.
+fn filtered_ids() -> List(String) {
+  all("[data-tags]:not(.is-hidden)")
+  |> list.map(data(_, "id"))
+  |> list.filter(fn(id) { id != "" })
 }
 
 fn jump_to(id: String) -> Nil {
@@ -254,7 +272,7 @@ fn clear_filter(status: Element) -> Nil {
   list.each(all("a.tl-cmd"), element.set_attribute(_, "style", "display:none"))
   list.each(all("[data-tags]"), remove_class(_, "is-hidden"))
   list.each(all("div.work-history:has(ul)"), remove_class(_, "is-hidden"))
-  list.each(all("[data-id]"), remove_class(_, "is-off"))
+  unlight()
   element.set_text_content(status, "")
   element.set_attribute(status, "style", "display:none")
   redraw()
@@ -275,13 +293,8 @@ fn apply_filter(filter: Filter, status: Element) -> Nil {
       |> list.is_empty
     set_class(section, "is-hidden", empty)
   })
-  let shown =
-    entries
-    |> list.filter(keeps(filter, _))
-    |> list.map(data(_, "id"))
-  list.each(all("pre.timeline [data-id]"), fn(el) {
-    set_class(el, "is-off", !list.contains(shown, data(el, "id")))
-  })
+  // The matches light as a hovered client does, in the list and the chart.
+  unlight()
   let label = case filter {
     ByTag(name) -> name
     ByMark(_, label) -> label
