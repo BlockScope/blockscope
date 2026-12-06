@@ -45,7 +45,7 @@ thru-hikes.
 </li>
 <li data-id="flaretiming-2017-04" data-tags="Haskell, Reflex, LaTeX">
   <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
-  [**Flare Timing**](http://www.flaretiming.com) ☞ Develop the
+  [**Flare Timing**](http://www.flaretiming.com) ☞ Develop a
   [reference](https://github.com/GlideAngle/flare-timing#readme)
   implementation of the GAP
   [rules](https://github.com/GlideAngle/CIVL-GAP#readme) for scoring free
