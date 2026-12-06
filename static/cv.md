@@ -27,16 +27,14 @@ thru-hikes.
 <ul>
 <li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
-  [**Cabal**](https://github.com/haskell/cabal) ☞ Maintainer. Most issues
-  opened and pull requests merged of any contributor in each of the past two
-  years, 221 merged and 118 reviewed in all.
+  [**Cabal**](https://github.com/haskell/cabal) ☞ Maintainer. Most merged
+  pull requests and issues of anyone, two years running.
 </li>
 <li data-id="updo-2023-07" data-tags="Haskell, Dhall, Makefile">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2022–now`</span>
-  [**Updo**](https://github.com/up-do/updo#readme) ☞ Project generator for
-  Haskell. Since the 1.0 release, converted
-  [21 forked projects](https://github.com/up-do) to it to learn how it should
-  generalise for version 2.0.
+  [**Updo**](https://github.com/up-do/updo#readme) ☞ Haskell project
+  generator. Converted [21 forked projects](https://github.com/up-do) to see
+  how 2.0 must generalise.
 </li>
 <li data-id="blobs-2021-12" data-tags="Haskell, Z3">
   <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
@@ -45,13 +43,11 @@ thru-hikes.
 </li>
 <li data-id="flaretiming-2017-04" data-tags="Haskell, Reflex, LaTeX">
   <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
-  [**Flare Timing**](http://www.flaretiming.com) ☞ Develop a
-  [reference](https://github.com/GlideAngle/flare-timing#readme)
-  implementation of the GAP
-  [rules](https://github.com/GlideAngle/CIVL-GAP#readme) for scoring free
-  flight competitions, raising
-  [49 questions](https://github.com/GlideAngle/CIVL-GAP/issues) on their
-  interpretation.
+  [**Flare Timing**](http://www.flaretiming.com) ☞
+  [Reference](https://github.com/GlideAngle/flare-timing#readme)
+  implementation of the GAP scoring
+  [rules](https://github.com/GlideAngle/CIVL-GAP#readme), raising
+  [49 questions](https://github.com/GlideAngle/CIVL-GAP/issues).
 </li>
 </ul>
 </div>
