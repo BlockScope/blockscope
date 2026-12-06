@@ -27,8 +27,8 @@ thru-hikes.
 <ul>
 <li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
-  [**Cabal**](https://github.com/haskell/cabal) ☞ Maintainer. Most merged
-  pull requests and issues of anyone, two years running.
+  [**Cabal**](https://github.com/haskell/cabal) ☞ Most merged pull requests
+  and issues of any contributor, two years running.
 </li>
 <li data-id="updo-2023-07" data-tags="Haskell, Dhall, Makefile">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2022–now`</span>
