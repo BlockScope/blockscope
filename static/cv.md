@@ -43,11 +43,11 @@ Between engagements: self-funded R&amp;D (†), open source, long climbing trips
 and thru-hikes.
 </p>
 <ul>
-<li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell">
+<li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell, Nix, PostgreSQL, AWS">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
   **FPComplete** <span class="pen-text">(repeat client)</span> ☞ Develop a new subsite for a Yesod web site.
 </li>
-<li data-id="fpcomplete-2022-07" data-client="fpcomplete" data-tags="Haskell, Dhall">
+<li data-id="fpcomplete-2022-07" data-client="fpcomplete" data-tags="Haskell, Dhall, Nix, PostgreSQL, Timescale, AWS">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
   **FPComplete** ☞ Maintain a large Haskell codebase with
   [Updo](https://github.com/up-do/updo#readme), tooling I developed for
@@ -77,7 +77,7 @@ and thru-hikes.
   [49 questions](https://github.com/GlideAngle/CIVL-GAP/issues) on their
   interpretation.
 </li>
-<li data-id="aqualinc-2014-02" data-tags="F#, D3.js, LaTeX">
+<li data-id="aqualinc-2014-02" data-tags="F#, TypeScript, React, Elm, Haskell, D3.js, SQL Server, LaTeX">
   <span class="aqualinc">`A` `$` ▩ </span><span class="date">`2014–2017`</span>
   [**Aqualinc Research**](http://www.aqualinc.co.nz) monitoring regulated
   water take and pollutant discharge ☞ Design a schema and migrate data.
