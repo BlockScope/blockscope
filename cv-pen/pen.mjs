@@ -82,8 +82,9 @@ function star(c, r) {
 }
 
 // An arrow in the right margin curling up from y1 to y2 at x, with a
-// two-line label, or a star when the label is empty. See \again.
-function arrow(y1, y2, x, seed, labelled) {
+// two-line label, a star, or neither: only the first repeat-client arrow is
+// labelled, the rest repeat the shape. See \again.
+function arrow(y1, y2, x, seed, labelled, starred) {
   const r = rng(seed);
   const bow = 2.5 + 1.5 * r(); // mm the arc reaches into the margin
   const heada = 25 + 15 * r(); // degrees the arrowhead opens
@@ -98,7 +99,7 @@ function arrow(y1, y2, x, seed, labelled) {
   const out = { d, head, lw };
   if (labelled) {
     out.t = `translate(${fmt(add(mid, 0.6, 0))}) rotate(${tilt.toFixed(1)})`;
-  } else {
+  } else if (starred) {
     out.star = star(add(mid, 1.8, 0), r);
   }
   return out;
@@ -163,11 +164,12 @@ export function layout(svg) {
       if (!a || !b) continue;
       const x = right + 2.5 * U;
       const labelled = g.querySelector('text') !== null;
+      const starred = g.querySelector('[data-pen="star"]') !== null;
       if (g.dataset.from === g.dataset.to) {
         const c = a.top + 0.5 * a.line;
-        out[key] = arrow(c + 1.8 * U, c - 1.8 * U, x, seed, labelled);
+        out[key] = arrow(c + 1.8 * U, c - 1.8 * U, x, seed, labelled, starred);
       } else {
-        out[key] = arrow(a.top + 0.5 * a.line, b.top + 0.5 * b.line, x, seed, labelled);
+        out[key] = arrow(a.top + 0.5 * a.line, b.top + 0.5 * b.line, x, seed, labelled, starred);
       }
     } else if (g.classList.contains('pen-note')) {
       // Only while the annotation it footnotes is drawn, and then under the

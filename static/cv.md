@@ -175,12 +175,10 @@ search, security and asm-to-C migration products.
   <g class="pen-arrow" data-key="cit" data-from="cit-2021-02" data-to="cit-2021-06" data-seed="13">
     <path pathLength="1" data-pen="d" data-attr:d="$pen.cit?.d" data-attr:stroke-width="$pen.cit?.lw"/>
     <path pathLength="1" data-pen="head" data-attr:d="$pen.cit?.head" data-attr:stroke-width="$pen.cit?.lw"/>
-    <text data-pen="t" data-attr:transform="$pen.cit?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
   </g>
   <g class="pen-arrow" data-key="apress" data-from="apress-2012-06" data-to="apress-2012-06" data-seed="17">
     <path pathLength="1" data-pen="d" data-attr:d="$pen.apress?.d" data-attr:stroke-width="$pen.apress?.lw"/>
     <path pathLength="1" data-pen="head" data-attr:d="$pen.apress?.head" data-attr:stroke-width="$pen.apress?.lw"/>
-    <text data-pen="t" data-attr:transform="$pen.apress?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
   </g>
   <g class="pen-arrow" data-key="asp" data-from="nutricentre-2003-07" data-to="croplogic-2008-01" data-seed="29">
     <path pathLength="1" data-pen="d" data-attr:d="$pen.asp?.d" data-attr:stroke-width="$pen.asp?.lw"/>
