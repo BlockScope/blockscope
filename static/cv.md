@@ -21,8 +21,7 @@ subtitle: >-
 <div class="work-history">
 <h2 class="work-section">↦ Self-funded</h2>
 <p class="work-intro">
-Between client engagements: open source, R&amp;D, long climbing trips and
-thru-hikes.
+Between client engagements: open source, R&amp;D, climbing and hiking.
 </p>
 <ul>
 <li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
@@ -139,7 +138,7 @@ search, security and asm-to-C migration products.
 <span class="date">#=part-time (</span><span class="niwa" data-id="niwa-2003-06">W</span><span class="waimak" data-id="waimak-2007-12">D</span><span class="travieo" data-id="travieo-2011-08">V</span><span class="apress" data-id="apress-2012-06">P</span><span class="cactus" data-id="cactus-2012-08">C</span><span class="date">)</span>                       <span class="tl cactus" style="width:3ch" data-id="cactus-2012-08" data-label="Cactus" data-from="2012/08" data-to="2013/02"></span>
 <span class="date">#</span>                                     <span class="tl travieo" style="width:18ch" data-id="travieo-2011-08" data-label="Travieo" data-from="2011/08" data-to="2015/10"></span>
 <span class="date">#</span>    <span class="tl niwa" style="width:18ch" data-id="niwa-2003-06" data-label="NIWA" data-from="2003/06" data-to="2007/07"></span><span class="tl waimak" style="width:15ch" data-id="waimak-2007-12" data-label="Waimakariri District Council" data-from="2007/12" data-to="2011/04"></span>   <span class="tl apress" style="width:15ch" data-id="apress-2012-06" data-label="Apress" data-from="2012/06" data-to="2015/11"></span>
-<span class="tl trip" style="width:1ch"></span><span class="date">=long trip</span>                                                            <span class="tl trip" style="width:2ch" data-id="trip-2019-12" data-label="New Zealand" data-from="2019/12" data-to="2020/02"></span>     <span class="tl trip" style="width:1ch" data-id="trip-2021-09" data-label="Yosemite thru-hike" data-from="2021/09" data-to="2021/09"></span>        <span class="tl trip" style="width:1ch" data-id="trip-2023-10" data-label="Red River Gorge" data-from="2023/10" data-to="2023/10"></span> <span class="tl trip" style="width:1ch" data-id="trip-2024-04" data-label="Red River Gorge" data-from="2024/04" data-to="2024/04"></span>    <span class="tl trip" style="width:2ch" data-id="trip-2025-09" data-label="Out west, Canada and the US" data-from="2025/09" data-to="2025/12"></span>
+<span class="tl trip" style="width:1ch"></span><span class="date">=climbing and hiking</span>                                                  <span class="tl trip" style="width:2ch" data-id="trip-2019-12" data-label="New Zealand" data-from="2019/12" data-to="2020/02"></span>     <span class="tl trip" style="width:1ch" data-id="trip-2021-09" data-label="Yosemite thru-hike" data-from="2021/09" data-to="2021/09"></span>        <span class="tl trip" style="width:1ch" data-id="trip-2023-10" data-label="Red River Gorge" data-from="2023/10" data-to="2023/10"></span> <span class="tl trip" style="width:1ch" data-id="trip-2024-04" data-label="Red River Gorge" data-from="2024/04" data-to="2024/04"></span>    <span class="tl trip" style="width:2ch" data-id="trip-2025-09" data-label="Out west, Canada and the US" data-from="2025/09" data-to="2025/12"></span>
 <span class="date">   -|---+---|---+---+---+---+---|---+---+---+---+---|---+---+---+---+---|---+---+---+---+---|---+---+-</span>
 <span class="date">          2005                2010                2015                2020                2025</span></code></pre>
 </div>
