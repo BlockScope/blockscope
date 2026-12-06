@@ -4,7 +4,7 @@ subtitle: >-
     Independent contractor as Block Scope since 2003, remote throughout. Cabal maintainer.<br>
     <span class="skills-prose">Functional programming in Haskell, F#, Elm, Dhall and Nix, after years of C# and C++.<br>
     Build tooling, scientific and web software: TypeScript, React, D3.js, PostgreSQL, SQL Server, AWS.<br></span>
-    Educated in mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
+    Studied mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
 ---
 <p class="skills">
 <span class="stack"><code>[Haskell, F#, Elm, Dhall, Nix]</code></span>
@@ -31,7 +31,7 @@ thru-hikes.
   opened and pull requests merged of any contributor in each of the past two
   years, 221 merged and 118 reviewed in all.
 </li>
-<li data-id="updo-2023-07" data-tags="Haskell, Dhall">
+<li data-id="updo-2023-07" data-tags="Haskell, Dhall, Makefile">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2022–now`</span>
   [**Updo**](https://github.com/up-do/updo#readme) ☞ Project generator for
   Haskell. Since the 1.0 release, converted
