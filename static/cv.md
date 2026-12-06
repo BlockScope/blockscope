@@ -1,7 +1,7 @@
 ---
 title: Phil de Joux - Software Engineer
 subtitle: >-
-    Independent contractor since 2003, remote throughout. Cabal maintainer, contributing since 2021.<br>
+    Independent contractor as Block Scope since 2003, remote throughout. Cabal maintainer.<br>
     <span class="skills-prose">Functional programming in Haskell, F#, Elm, Dhall and Nix, after years of C# and C++.<br>
     Build tooling, scientific and web software: TypeScript, React, D3.js, PostgreSQL, SQL Server, AWS.<br></span>
     Educated in mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
@@ -19,27 +19,27 @@ subtitle: >-
 <a href="/" role="button">`$> exit`</a>  
 <br/>
 <div class="work-history">
-<h2 class="work-section">↦ Open source, 2021 to now</h2>
+<h2 class="work-section">↦ Open source</h2>
 <ul>
 <li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
   [**Cabal**](https://github.com/haskell/cabal) ☞ Maintainer. Most issues
   opened and pull requests merged of any contributor in each of the past two
-  years, with 221 merged and 118 reviewed since 2021.
+  years, 221 merged and 118 reviewed in all.
 </li>
 <li data-id="updo-2023-07" data-tags="Haskell, Dhall">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2022–now`</span>
-  [**Updo**](https://github.com/up-do/updo#readme) ☞ My Haskell project
-  generator, begun at FPComplete. Since the 1.0 release, converted
+  [**Updo**](https://github.com/up-do/updo#readme) ☞ Project generator for
+  Haskell. Since the 1.0 release, converted
   [21 forked projects](https://github.com/up-do) to it to learn how it should
   generalise for version 2.0.
 </li>
 </ul>
 </div>
 <div class="work-history">
-<h2 class="work-section">↦ <a href="/"><strong>Block Scope</strong></a>, independent contractor, 2003 to now, remote (&dollar; full-time, # part-time)</h2>
+<h2 class="work-section">↦ <a href="/"><strong>Block Scope</strong></a></h2>
 <p class="work-intro">
-Between engagements: self-funded R&amp;D (†), open source, long climbing trips
+Between engagements: self-funded R&amp;D, open source, long climbing trips
 and thru-hikes.
 </p>
 <ul>
@@ -49,9 +49,9 @@ and thru-hikes.
 </li>
 <li data-id="fpcomplete-2022-07" data-client="fpcomplete" data-tags="Haskell, Dhall, Nix, PostgreSQL, Timescale, AWS">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
-  **FPComplete** ☞ Maintain a large Haskell codebase with
-  [Updo](https://github.com/up-do/updo#readme), tooling I developed for
-  generating projects and progressive upgrading.
+  **FPComplete** ☞ Maintain and progressively upgrade a large Haskell
+  codebase, writing [Updo](https://github.com/up-do/updo#readme) to generate
+  its projects.
 </li>
 <li data-id="blobs-2021-12" data-tags="Haskell, Z3">
   <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
