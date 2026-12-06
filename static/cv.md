@@ -19,7 +19,11 @@ subtitle: >-
 <a href="/" role="button">`$> exit`</a>  
 <br/>
 <div class="work-history">
-<h2 class="work-section">↦ Open source</h2>
+<h2 class="work-section">↦ Self-funded</h2>
+<p class="work-intro">
+Between client engagements: open source, R&amp;D, long climbing trips and
+thru-hikes.
+</p>
 <ul>
 <li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
@@ -34,14 +38,25 @@ subtitle: >-
   [21 forked projects](https://github.com/up-do) to it to learn how it should
   generalise for version 2.0.
 </li>
+<li data-id="blobs-2021-12" data-tags="Haskell, Z3">
+  <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
+  [**Plugins for Blobs**](https://github.com/BlockScope/plugins-for-blobs)
+  ☞ Type check units of measure with SMT solving in Z3.
+</li>
+<li data-id="flaretiming-2017-04" data-tags="Haskell, Reflex, LaTeX">
+  <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
+  [**Flare Timing**](http://www.flaretiming.com) ☞ Develop the
+  [reference](https://github.com/GlideAngle/flare-timing#readme)
+  implementation of the GAP
+  [rules](https://github.com/GlideAngle/CIVL-GAP#readme) for scoring free
+  flight competitions, raising
+  [49 questions](https://github.com/GlideAngle/CIVL-GAP/issues) on their
+  interpretation.
+</li>
 </ul>
 </div>
 <div class="work-history">
 <h2 class="work-section">↦ <a href="/"><strong>Block Scope</strong></a></h2>
-<p class="work-intro">
-Between engagements: self-funded R&amp;D, open source, long climbing trips
-and thru-hikes.
-</p>
 <ul>
 <li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell, Nix, PostgreSQL, AWS">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
@@ -53,11 +68,6 @@ and thru-hikes.
   codebase, writing [Updo](https://github.com/up-do/updo#readme) to generate
   its projects.
 </li>
-<li data-id="blobs-2021-12" data-tags="Haskell, Z3">
-  <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
-  [**Plugins for Blobs**](https://github.com/BlockScope/plugins-for-blobs)
-  ☞ Type check units of measure with SMT solving in Z3.
-</li>
 <li data-id="cit-2021-06" data-client="cit" data-tags="F#">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** <span class="pen-text">(repeat client)</span> ☞ Review
@@ -66,16 +76,6 @@ and thru-hikes.
 <li data-id="cit-2021-02" data-client="cit" data-tags="F#">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
   **Compositional IT** ☞ Prototype an ultrasound diagnostics app.
-</li>
-<li data-id="flaretiming-2017-04" data-tags="Haskell, Reflex, LaTeX">
-  <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
-  [**Flare Timing**](http://www.flaretiming.com) ☞ Develop the
-  [reference](https://github.com/GlideAngle/flare-timing#readme)
-  implementation of the GAP
-  [rules](https://github.com/GlideAngle/CIVL-GAP#readme) for scoring free
-  flight competitions, raising
-  [49 questions](https://github.com/GlideAngle/CIVL-GAP/issues) on their
-  interpretation.
 </li>
 <li data-id="aqualinc-2014-02" data-tags="F#, TypeScript, React, Elm, Haskell, D3.js, SQL Server, LaTeX">
   <span class="aqualinc">`A` `$` ▩ </span><span class="date">`2014–2017`</span>
@@ -155,9 +155,13 @@ search, security and asm-to-C migration products.
 <svg class="pen" aria-hidden="true" data-signals:pen="{}"
      data-init="$pen = pen.layout(el); document.fonts.ready.then(() => $pen = pen.layout(el))"
      data-on:resize__window__debounce.100ms="$pen = pen.layout(el)">
-  <g class="pen-brace" data-key="haskell" data-from="fpcomplete-2025-01" data-to="flaretiming-2017-04" data-lane="1" data-seed="7">
+  <g class="pen-brace" data-key="haskell" data-from="cabal-2021-08" data-to="flaretiming-2017-04" data-lane="1" data-seed="7">
     <path pathLength="1" data-pen="d" data-attr:d="$pen.haskell?.d" data-attr:stroke-width="$pen.haskell?.lw"/>
     <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.haskell?.t">Haskell</text>
+  </g>
+  <g class="pen-brace" data-key="haskell2" data-from="fpcomplete-2025-01" data-to="fpcomplete-2022-07" data-lane="1" data-seed="5">
+    <path pathLength="1" data-pen="d" data-attr:d="$pen.haskell2?.d" data-attr:stroke-width="$pen.haskell2?.lw"/>
+    <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.haskell2?.t">Haskell</text>
   </g>
   <g class="pen-brace" data-key="fsharp" data-from="cit-2021-06" data-to="travieo-2011-08" data-lane="2" data-seed="11">
     <path pathLength="1" data-pen="d" data-attr:d="$pen.fsharp?.d" data-attr:stroke-width="$pen.fsharp?.lw"/>
