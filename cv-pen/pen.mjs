@@ -176,9 +176,12 @@ export function layout(svg) {
       const shown = [...root.querySelectorAll('div.work-history li[data-id]')]
         .filter((li) => li.offsetParent !== null);
       const a = shown.length ? entry(shown[shown.length - 1].dataset.id) : null;
-      const next = root.querySelector('.work-earlier');
-      if (!a || !next) continue;
-      const gap = rel(next.getBoundingClientRect()).top;
+      // The Earlier line bounds it below, or the list itself when a filter
+      // has hidden that line too.
+      const earlier = root.querySelector('.work-earlier');
+      const next = earlier && earlier.offsetParent !== null ? earlier : ul;
+      if (!a) continue;
+      const gap = earlier === next ? rel(next.getBoundingClientRect()).top : a.bottom + 1.5 * a.line;
       const text = g.querySelector('text');
       const width = text ? text.getComputedTextLength() : 0;
       out[key] = note(right + 14 * U, (a.bottom + gap) / 2 + 0.35 * a.line * 0.6, width, seed);

@@ -131,8 +131,8 @@ and thru-hikes.
 </ul>
 </div>
 <div class="work-history">
-<p class="work-earlier">
-<span class="work-section">↦ Earlier [C++]</span> graphics at
+<p class="work-earlier" data-tags="C++">
+<span class="work-section">↦ Earlier <span class="stack"><code>[C++]</code></span></span> graphics at
 <a href="http://www.trimble.com"><strong>Trimble</strong></a>, then video
 search, security and asm-to-C migration products.
 </p>

@@ -8,6 +8,8 @@
 //// `data-to` carry what the tooltip shows. State lives in CSS classes:
 //// `is-lit` and `is-dim` while hovering, `is-on` on the active filter control,
 //// `is-hidden` on entries the filter drops and `is-off` on their blocks.
+//// Anything with a `data-tags` is an entry to the filter, which takes in the
+//// Earlier line for C++.
 //// Entries of one client share a `data-client` and light together, and the
 //// repeat-client arrows of the PDF are drawn in the right margin from the
 //// same geometry as the plain CV's, following the filter.
@@ -40,7 +42,7 @@ fn enhance(root: Element) -> Nil {
   list.each(all(".stack > code"), split_tags)
   list.each(all(".tag"), fn(tag) {
     let name = element.text_content(tag)
-    case list.any(all("li[data-id]"), keeps(ByTag(name), _)) {
+    case list.any(all("[data-tags]"), keeps(ByTag(name), _)) {
       True -> {
         element.add_event_listener(tag, "click", fn(_) {
           toggle_filter(tag, ByTag(name), status)
@@ -250,7 +252,7 @@ fn clear_filter(status: Element) -> Nil {
     element.remove_attribute(control, "title")
   })
   list.each(all("a.tl-cmd"), element.set_attribute(_, "style", "display:none"))
-  list.each(all("li[data-id]"), remove_class(_, "is-hidden"))
+  list.each(all("[data-tags]"), remove_class(_, "is-hidden"))
   list.each(all("[data-id]"), remove_class(_, "is-off"))
   element.set_text_content(status, "")
   element.set_attribute(status, "style", "display:none")
@@ -258,7 +260,7 @@ fn clear_filter(status: Element) -> Nil {
 }
 
 fn apply_filter(filter: Filter, status: Element) -> Nil {
-  let entries = all("li[data-id]")
+  let entries = all("[data-tags]")
   list.each(entries, fn(entry) {
     set_class(entry, "is-hidden", !keeps(filter, entry))
   })
