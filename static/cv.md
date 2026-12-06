@@ -30,7 +30,7 @@ thru-hikes.
   [**Cabal**](https://github.com/haskell/cabal) ☞ Most merged pull requests
   and issues of any contributor, two years running.
 </li>
-<li data-id="updo-2023-07" data-tags="Haskell, Dhall, Makefile">
+<li data-id="updo-2023-07" data-tags="Haskell, Dhall, Makefile, Nix">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2022–now`</span>
   [**Updo**](https://github.com/up-do/updo#readme) ☞ Haskell project
   generator. Converted [21 forked projects](https://github.com/up-do) to see
