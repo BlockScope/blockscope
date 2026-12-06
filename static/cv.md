@@ -2,8 +2,8 @@
 title: Phil de Joux - Software Engineer
 subtitle: >-
     Independent contractor as Block Scope since 2003, remote throughout. Cabal maintainer.<br>
-    <span class="skills-prose">Functional programming in Haskell, F#, Elm, Dhall and Nix, after years of C# and C++.<br>
-    Build tooling, scientific and web software: TypeScript, React, D3.js, PostgreSQL, SQL Server, AWS.<br></span>
+    <span class="skills-prose">Functional programming in Haskell, F#, Elm, Dhall and Nix, after years of C# and C++.<br></span>
+    Build tooling, scientific models and web apps, from database schema to browser.<br>
     Studied mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
 ---
 <p class="skills">
