@@ -21,7 +21,8 @@ works without it:
   `[× clear]`; clicking any of them, or pressing Esc, clears it. Each entry lists
   its technologies in a `data-tags` attribute; nothing is shown on the entry,
   as in the PDF. The Earlier line carries `data-tags="C++"`, so C++ shows
-  that line alone.
+  that line alone. A section left with no entries is hidden, heading and
+  all; the chart always stays.
 - Hover an entry of a repeat client and its other engagements light with it,
   through a shared `data-client`. The PDF's repeat-client arrows are drawn in
   the right margin from `../cv-pen/pen.mjs` (aliased as `pen` by the build),

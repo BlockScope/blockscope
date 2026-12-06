@@ -139,9 +139,11 @@ export function layout(svg) {
     b.line = parseFloat(getComputedStyle(li).lineHeight) || 24;
     return b;
   };
-  // The text edges: the hanging markers on the left, the list on the right.
-  const first = root.querySelector('div.work-history li[data-id] > span');
-  const ul = root.querySelector('div.work-history ul');
+  // The text edges: the hanging markers on the left, the list on the right,
+  // taken from a list still showing when a filter has hidden a section.
+  const showing = (el) => el.offsetParent !== null;
+  const first = [...root.querySelectorAll('div.work-history li[data-id] > span')].find(showing);
+  const ul = [...root.querySelectorAll('div.work-history ul')].find(showing);
   if (!first || !ul) return {};
   const left = rel(first.getBoundingClientRect()).left;
   const right = rel(ul.getBoundingClientRect()).right;
@@ -181,7 +183,7 @@ export function layout(svg) {
       // The Earlier line bounds it below, or the list itself when a filter
       // has hidden that line too.
       const earlier = root.querySelector('.work-earlier');
-      const next = earlier && earlier.offsetParent !== null ? earlier : ul;
+      const next = earlier && showing(earlier) ? earlier : ul;
       if (!a) continue;
       const gap = earlier === next ? rel(next.getBoundingClientRect()).top : a.bottom + 1.5 * a.line;
       const text = g.querySelector('text');

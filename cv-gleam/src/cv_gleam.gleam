@@ -253,6 +253,7 @@ fn clear_filter(status: Element) -> Nil {
   })
   list.each(all("a.tl-cmd"), element.set_attribute(_, "style", "display:none"))
   list.each(all("[data-tags]"), remove_class(_, "is-hidden"))
+  list.each(all("div.work-history:has(ul)"), remove_class(_, "is-hidden"))
   list.each(all("[data-id]"), remove_class(_, "is-off"))
   element.set_text_content(status, "")
   element.set_attribute(status, "style", "display:none")
@@ -263,6 +264,16 @@ fn apply_filter(filter: Filter, status: Element) -> Nil {
   let entries = all("[data-tags]")
   list.each(entries, fn(entry) {
     set_class(entry, "is-hidden", !keeps(filter, entry))
+  })
+  // A section with nothing left to show goes too, heading and all. Only the
+  // sections with a list: the Earlier line shares its wrapper with the chart
+  // and hides on its own.
+  list.each(all("div.work-history:has(ul)"), fn(section) {
+    let empty =
+      element.query_selector_all(section, "[data-tags]:not(.is-hidden)")
+      |> array.to_list
+      |> list.is_empty
+    set_class(section, "is-hidden", empty)
   })
   let shown =
     entries
