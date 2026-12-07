@@ -1,5 +1,6 @@
 ---
 title: Phil de Joux - Software Engineer
+interactive: true
 subtitle: >-
     Independent contractor as <a href="/">Block Scope</a> since 2003, remote throughout. <a href="https://github.com/haskell/cabal">Cabal</a> maintainer.<br>
     Functional programming, after immersion in the imperative and object-oriented paradigms.<br>
@@ -17,8 +18,10 @@ subtitle: >-
 </p>
 </div>
 <div class="cv-cmds">
-<a href="/pdf/cv-phil-de-joux.pdf" role="button">`$> view --format=pdf`</a>  
-<a href="/pdf/cv-2-phil-de-joux.pdf" role="button">`$> view --format=pdf --pages=2`</a>  
+<a href="/cv/" role="button" class="is-here">`$> view --page=1-of-2`</a>  
+<a href="/cv/2/" role="button">`$> view --page=2-of-2`</a>  
+<a href="/pdf/cv-phil-de-joux.pdf" role="button">`$> view --format=pdf-1-page`</a>  
+<a href="/pdf/cv-2-phil-de-joux.pdf" role="button">`$> view --format=pdf-2-page`</a>  
 <a href="/" role="button">`$> exit`</a>
 </div>
 <div class="work-history">

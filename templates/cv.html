@@ -7,7 +7,9 @@
         <title>CV - $title$</title>
         <link rel="stylesheet" href="/css/app.css" >
         $partial("templates/favicon.html")$
+        $if(interactive)$
         <script type="module" src="/js/cv-gleam.js"></script>
+        $endif$
     </head>
     <body id="body-cv">
         <div class="container">

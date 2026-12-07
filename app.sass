@@ -522,6 +522,22 @@ div.work-history,
 div.work-history > pre
     margin: 0
 
+// Page two's detail under an entry, dashed like the PDF's bullets, and the
+// marks of an entry with no letter, grey like the PDF's.
+// The command for the page being viewed, marked like a filter that is on.
+div.cv-cmds a.is-here
+    text-decoration: underline
+    font-weight: bold
+
+div.work-history li > ul
+    list-style-type: "- "
+    padding-inline-start: 1rem
+    text-indent: 0
+    margin: 0
+.mark-none,
+.mark-none > code
+    color: $date
+
 a:target::after
     content: " ☜"
 

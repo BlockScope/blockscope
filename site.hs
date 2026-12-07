@@ -209,6 +209,8 @@ main = do
         match "static/p.md" $ mkStatic "templates/philderbeast"
         -- The CV header has no marks column; its one frame is the stack box.
         match "static/cv.md" $ mkStaticWith "templates/cv-article.html" "templates/cv"
+        -- Page two of the two-page CV, plain markup with no script.
+        match "static/cv/2.md" $ mkStaticWith "templates/cv-article.html" "templates/cv"
         cvRedirect
 
         match "static/projects/uom.md" $ do
