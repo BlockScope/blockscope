@@ -157,8 +157,11 @@ export function layout(svg) {
       const b = entry(g.dataset.to);
       if (!a || !b) continue;
       // The outer lane clears the inner braces' labels, which reach about
-      // 10mm into the margin, further out than the PDF's 7.5mm.
-      const lane = g.dataset.lane === '2' ? 11 : 3.5;
+      // 7.5mm beyond their lane at the screen's label size of 0.85rem, and
+      // less where the handwriting is smaller, as in print.
+      const label = g.querySelector('text');
+      const size = label ? parseFloat(getComputedStyle(label).fontSize) / 13.6 : 1;
+      const lane = g.dataset.lane === '2' ? 3.5 + 7.5 * size : 3.5;
       out[key] = brace(a.top + 0.5 * U, b.bottom - 0.4 * U, left - lane * U, seed);
     } else if (g.classList.contains('pen-arrow')) {
       const a = entry(g.dataset.from);

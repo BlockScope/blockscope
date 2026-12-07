@@ -26,18 +26,30 @@ export function on_resize(f) {
 }
 
 // Printing lays the page out again at the paper's width, so the pen must be
-// measured again for it, and the braces decided by the media in force:
-// beforeprint fires before the print styles are in, the media query's change
-// once they are, so the later call wins, and afterprint restores the screen.
-// Browsers differ in which they fire, so all three are listened for; drawing
-// twice is harmless. A resize fired by the change of width redraws too, by
-// the same rule.
+// measured again for it, and the braces decided by the media in force.
+// Chromium switches the page itself to print media: beforeprint fires before
+// the print styles are in, the media query's change once they are, so the
+// later call wins, and afterprint restores the screen. Firefox prints a copy
+// of the page laid out afresh and never switches the page itself, so from
+// beforeprint to afterprint the root carries a class that applies the same
+// rules, and the pen measured under them matches the copy. A resize fired
+// by the change of width redraws too, by the same rule.
 export function on_print(f) {
+  const html = document.documentElement;
   window.matchMedia("print").addEventListener("change", f);
-  window.addEventListener("beforeprint", f);
-  window.addEventListener("afterprint", f);
+  window.addEventListener("beforeprint", () => {
+    html.classList.add("is-printing");
+    f();
+  });
+  window.addEventListener("afterprint", () => {
+    html.classList.remove("is-printing");
+    f();
+  });
 }
 
 export function is_printing() {
-  return window.matchMedia("print").matches;
+  return (
+    window.matchMedia("print").matches ||
+    document.documentElement.classList.contains("is-printing")
+  );
 }

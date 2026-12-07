@@ -381,27 +381,71 @@ pre.timeline .tl
 // In print the PDF's language braces are drawn too, in the left margin,
 // unless a filter is on, and the strokes come out complete rather than
 // animated. The buttons and the filter controls go; the skill groups stay,
-// as in the PDF.
-@media print
-    @page
-        margin: 12mm
+// as in the PDF. The rules are a mixin because they apply twice: under the
+// print media, and under a class the script puts on the root element on
+// beforeprint, so that the pen is measured on the print layout even in a
+// browser that prints a copy of the page laid out afresh, as Firefox does.
+=cv-print
     // The site-wide print margins above are for the posts; the page margin
-    // and the pen's own margins are enough here.
+    // and the pen's own margins are enough here. The type is set as the
+    // PDF's, so that the printout is one page like it.
     body#body-cv
         margin: 0
-        font-size: 11pt
+    #content-cv, #content-cv article
+        font-size: 10pt
+        line-height: 1.25
+        h1.display-4
+            font-size: 1.6rem
+            margin-bottom: 0.2rem
+        p.lead
+            font-size: inherit
+            margin-bottom: 0.2rem
+        // The marks column beside the header lines must not stand taller
+        // than the lines, or it opens a gap below them.
+        header table
+            margin: 0
+            td
+                padding: 0
+            pre
+                margin: 0
+                padding-bottom: 0
+                font-size: 1em
+                line-height: 1.25
+        p, ul, hr
+            margin-bottom: 0.2rem
+        hr
+            margin-top: 0.2rem
+        // The monospace parts are sized in rem for the screen; on paper they
+        // follow the text.
+        h2.work-section, span.work-section
+            font-size: 0.95em
+        p.skills
+            font-size: 1em
+        h2.work-section
+            margin: 0.2rem 0
+        // Room above the Earlier line for the ASP Design footnote.
+        p.work-earlier
+            margin-top: 1.4em
+        p.cv-footer
+            font-size: 0.75em
+    // One fixed width for every paper size, so that the pen measured
+    // on the page before printing lands where the print lays it out.
     .container
         max-width: none
-    h1.display-4
-        font-size: 2rem
+        width: 194mm
+        padding: 0
+        > .row
+            margin: 0
     // The chart at a size that fits the paper, its blocks in colour.
     pre.timeline
         overflow: visible
-        font-size: 0.72rem
+        font-size: 0.62rem
         .tl
             print-color-adjust: exact
+    // Margins wide enough for the outer brace lane and the arrow labels,
+    // which a printer clips at the page margin.
     #content-cv.has-pen
-        padding-left: 4.5rem
+        padding-left: 5.5rem
         padding-right: 5.5rem
         svg.pen
             visibility: visible
@@ -411,11 +455,22 @@ pre.timeline .tl
         path
             animation: none
             stroke-dashoffset: 0
+        // The handwriting at the PDF's size, smaller than the text.
         text
             animation: none
             opacity: 1
+            font-size: 0.6rem
     div.cv-cmds, #content-cv.is-interactive a.tl-cmd, pre.tl-status, .tl-tip, img[alt="blockscope-cv-analytics"]
         display: none
+
+
+@media print
+    @page
+        margin: 8mm
+    +cv-print
+
+html.is-printing
+    +cv-print
 
 .tl-tip
     position: absolute
