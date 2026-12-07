@@ -11,25 +11,17 @@
 
 ### The interactive CV
 
-The CV at `/cv` is plain HTML from `static/cv.md`. Its interactive variants
-are the same page with a script added, one per language, at `/cv/<name>`
-(see `cvVariants` in `site.hs`). The first is Gleam, in `cv-gleam/`, compiled
-to JavaScript and bundled into `js/cv-gleam.js`:
+The CV at `/cv` is enhanced by a script written in Gleam, in `cv-gleam/`,
+compiled to JavaScript and bundled into `js/cv-gleam.js`:
 
 ```
 > pnpm run cv:gleam
 ```
 
-The plain CV at `/cv` has its own script, `cv-pen/`, which draws the red-pen
-annotations of the PDF with Datastar, bundled into `js/cv-pen.js`:
-
-```
-> pnpm run cv:pen
-```
-
-Run both before `stack exec site build`, as `js/` is not committed. The timeline
-markup the Gleam script works on is generated in the job-prospects repo by
-`scripts/cv_timeline.py --format html`.
+Run it before `stack exec site build`, as `js/` is not committed. The red-pen
+annotations it draws come from the geometry in `cv-pen/`, and the timeline
+markup it works on is generated in the job-prospects repo by
+`scripts/cv_timeline.py --format html`. The old address `/cv/gleam` redirects.
 
 ### Watching
 

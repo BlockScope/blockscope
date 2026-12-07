@@ -25,15 +25,12 @@ import Hakyll (
     fromCapture,
     fromFilePath,
     fromGlob,
-    getMetadata,
     gsubRoute,
     hakyllWith,
     idRoute,
     listField,
     loadAll,
     loadAndApplyTemplate,
-    loadSnapshotBody,
-    lookupString,
     makeItem,
     match,
     pandocCompilerWith,
@@ -110,29 +107,22 @@ mkStatic template = do
             >>= loadAndApplyTemplate (fromFilePath $ template <.> ".html") postCtx
             >>= relativizeUrls
 
--- | The interactive CVs: the same page as the plain CV with a script added,
--- one per language the script is written in, each at cv/<name>/index.html.
-cvVariants :: [(String, String)]
-cvVariants = [("gleam", "/js/cv-gleam.js")]
-
-cvVariant :: (String, String) -> Rules ()
-cvVariant (name, script) =
-    create [fromFilePath $ "cv" </> name </> "index.html"] $ do
+-- | The interactive CV, once at cv/gleam, is now the CV itself at /cv. Old
+-- links are sent on.
+cvRedirect :: Rules ()
+cvRedirect =
+    create [fromFilePath $ "cv" </> "gleam" </> "index.html"] $ do
         route idRoute
-        compile $ do
-            meta <- getMetadata "static/cv.md"
-            let fromMeta k = maybe mempty (constField k) (lookupString k meta)
-                ctx =
-                    constField "script" script
-                        <> constField "variant" name
-                        <> fromMeta "title"
-                        <> fromMeta "subtitle"
-                        <> postCtx
-            loadSnapshotBody "static/cv.md" "body"
-                >>= makeItem
-                >>= loadAndApplyTemplate "templates/about.html" ctx
-                >>= loadAndApplyTemplate "templates/cv.html" ctx
-                >>= relativizeUrls
+        compile $
+            makeItem $
+                unlines
+                    [ "<!DOCTYPE html>"
+                    , "<html lang=\"en\"><head><meta charset=\"utf-8\">"
+                    , "<meta http-equiv=\"refresh\" content=\"0; url=/cv/\">"
+                    , "<link rel=\"canonical\" href=\"https://blockscope.com/cv/\">"
+                    , "<title>CV - Phil de Joux</title></head>"
+                    , "<body><p>The CV is at <a href=\"/cv/\">blockscope.com/cv</a>.</p></body></html>"
+                    ]
 
 mkArticle :: Identifier -> Syntaxes -> Context String -> Compiler (Item String)
 mkArticle articleTemplate syntaxes ctx =
@@ -213,7 +203,7 @@ main = do
         match "static/b.md" $ mkStatic "templates/blockscope"
         match "static/p.md" $ mkStatic "templates/philderbeast"
         match "static/cv.md" $ mkStatic "templates/cv"
-        mapM_ cvVariant cvVariants
+        cvRedirect
 
         match "static/projects/uom.md" $ do
             route . customRoute $ const "projects/uom/index.html"

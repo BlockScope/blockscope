@@ -2,7 +2,7 @@
 title: Phil de Joux - Software Engineer
 subtitle: >-
     Independent contractor as Block Scope since 2003, remote throughout. Cabal maintainer.<br>
-    <span class="skills-prose">Functional programming in Haskell, F#, Elm, Dhall and Nix, after years of C# and C++.<br></span>
+    Functional programming in Haskell, F#, Elm, Dhall and Nix, after years of C# and C++.<br>
     Build tooling, scientific models and web apps, from database schema to browser.<br>
     Studied mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
 ---
@@ -13,11 +13,11 @@ subtitle: >-
 <span class="stack"><code>[PostgreSQL, Timescale, SQL Server]</code></span>
 <span class="stack"><code>[Makefile, LaTeX, Z3, AWS]</code></span>
 </p>
+<div class="cv-cmds">
 <a href="/pdf/cv-phil-de-joux.pdf" role="button">`$> view --format=pdf`</a>  
 <a href="/pdf/cv-2-phil-de-joux.pdf" role="button">`$> view --format=pdf --pages=2`</a>  
-<a href="/cv/gleam/" role="button">`$> cv --interactive=gleam`</a>  
-<a href="/" role="button">`$> exit`</a>  
-<br/>
+<a href="/" role="button">`$> exit`</a>
+</div>
 <div class="work-history">
 <h2 class="work-section">↦ Self-funded</h2>
 <p class="work-intro">
@@ -144,45 +144,43 @@ search, security and asm-to-C migration products.
 </div>
 
 ```{=html}
-<!-- Red-pen annotations; see cv-pen/README.md. Each group is one annotation
-     placed by entry ids. Datastar binds the data-attr:* on the plain CV; the
-     Gleam CV draws the arrows itself through the data-pen fields. -->
-<svg class="pen" aria-hidden="true" data-signals:pen="{}"
-     data-init="$pen = pen.layout(el); document.fonts.ready.then(() => $pen = pen.layout(el))"
-     data-on:resize__window__debounce.100ms="$pen = pen.layout(el)">
+<!-- Red-pen annotations; see cv-gleam/README.md and cv-pen/README.md. Each
+     group is one annotation placed by entry ids; the script fills in the
+     data-pen fields. The arrows draw on screen, the braces in print. -->
+<svg class="pen" aria-hidden="true">
   <g class="pen-brace" data-key="haskell" data-from="cabal-2021-08" data-to="fpcomplete-2022-07" data-lane="1" data-seed="7">
-    <path pathLength="1" data-pen="d" data-attr:d="$pen.haskell?.d" data-attr:stroke-width="$pen.haskell?.lw"/>
-    <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.haskell?.t">Haskell</text>
+    <path pathLength="1" data-pen="d"/>
+    <text text-anchor="middle" data-pen="t">Haskell</text>
   </g>
   <g class="pen-brace" data-key="fsharp" data-from="cit-2021-06" data-to="travieo-2011-08" data-lane="2" data-seed="11">
-    <path pathLength="1" data-pen="d" data-attr:d="$pen.fsharp?.d" data-attr:stroke-width="$pen.fsharp?.lw"/>
-    <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.fsharp?.t">F#</text>
+    <path pathLength="1" data-pen="d"/>
+    <text text-anchor="middle" data-pen="t">F#</text>
   </g>
   <g class="pen-brace" data-key="csharp" data-from="cactus-2012-08" data-to="niwa-2003-06" data-lane="1" data-seed="23">
-    <path pathLength="1" data-pen="d" data-attr:d="$pen.csharp?.d" data-attr:stroke-width="$pen.csharp?.lw"/>
-    <text text-anchor="middle" data-pen="t" data-attr:transform="$pen.csharp?.t">C#</text>
+    <path pathLength="1" data-pen="d"/>
+    <text text-anchor="middle" data-pen="t">C#</text>
   </g>
   <g class="pen-arrow" data-key="fpc" data-from="fpcomplete-2022-07" data-to="fpcomplete-2025-01" data-seed="5">
-    <path pathLength="1" data-pen="d" data-attr:d="$pen.fpc?.d" data-attr:stroke-width="$pen.fpc?.lw"/>
-    <path pathLength="1" data-pen="head" data-attr:d="$pen.fpc?.head" data-attr:stroke-width="$pen.fpc?.lw"/>
-    <text data-pen="t" data-attr:transform="$pen.fpc?.t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
+    <path pathLength="1" data-pen="d"/>
+    <path pathLength="1" data-pen="head"/>
+    <text data-pen="t"><tspan x="0" dy="-0.15em">repeat</tspan><tspan x="0" dy="1.1em">client</tspan></text>
   </g>
   <g class="pen-arrow" data-key="cit" data-from="cit-2021-02" data-to="cit-2021-06" data-seed="13">
-    <path pathLength="1" data-pen="d" data-attr:d="$pen.cit?.d" data-attr:stroke-width="$pen.cit?.lw"/>
-    <path pathLength="1" data-pen="head" data-attr:d="$pen.cit?.head" data-attr:stroke-width="$pen.cit?.lw"/>
+    <path pathLength="1" data-pen="d"/>
+    <path pathLength="1" data-pen="head"/>
   </g>
   <g class="pen-arrow" data-key="apress" data-from="apress-2012-06" data-to="apress-2012-06" data-seed="17">
-    <path pathLength="1" data-pen="d" data-attr:d="$pen.apress?.d" data-attr:stroke-width="$pen.apress?.lw"/>
-    <path pathLength="1" data-pen="head" data-attr:d="$pen.apress?.head" data-attr:stroke-width="$pen.apress?.lw"/>
+    <path pathLength="1" data-pen="d"/>
+    <path pathLength="1" data-pen="head"/>
   </g>
   <g class="pen-arrow" data-key="asp" data-from="nutricentre-2003-07" data-to="croplogic-2008-01" data-seed="29">
-    <path pathLength="1" data-pen="d" data-attr:d="$pen.asp?.d" data-attr:stroke-width="$pen.asp?.lw"/>
-    <path pathLength="1" data-pen="head" data-attr:d="$pen.asp?.head" data-attr:stroke-width="$pen.asp?.lw"/>
-    <path pathLength="1" data-pen="star" data-attr:d="$pen.asp?.star" data-attr:stroke-width="$pen.asp?.lw"/>
+    <path pathLength="1" data-pen="d"/>
+    <path pathLength="1" data-pen="head"/>
+    <path pathLength="1" data-pen="star"/>
   </g>
   <g class="pen-note" data-key="aspnote" data-for="asp" data-seed="31">
-    <path pathLength="1" data-pen="star" data-attr:d="$pen.aspnote?.star" data-attr:stroke-width="$pen.aspnote?.lw"/>
-    <text text-anchor="end" data-pen="t" data-attr:transform="$pen.aspnote?.t">subcontracts for ASP Design</text>
+    <path pathLength="1" data-pen="star"/>
+    <text text-anchor="end" data-pen="t">subcontracts for ASP Design</text>
   </g>
 </svg>
 ```

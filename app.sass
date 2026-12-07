@@ -249,16 +249,9 @@ $skype: #00aff0
     color: inherit
     font-size: 0.85em
 
-// The plain CV at /cv has the skills as two lines of prose in the header, as
-// in the PDF. The interactive variants, which the template marks with
-// has-script, show the skill groups instead, as the filter controls. The
+// The skill groups under the header, as in the PDF, are the filter controls
+// once the script runs. They wrap as whole groups, with a gap between. The
 // entries carry their technologies in data-tags, nothing shown.
-#content-cv:not(.has-script) p.skills
-    display: none
-#content-cv.has-script .skills-prose
-    display: none
-
-// The skill groups under the header wrap as whole groups, with a gap between.
 p.skills
     margin-bottom: 0.5rem
 p.skills .stack
@@ -320,15 +313,11 @@ svg.pen
     to
         opacity: 1
 
-// The plain page keeps margins for the pen whether or not the script has
-// run yet, so that the first measurement sees the final layout.
+// On screen the pen draws only the right-hand arrows, so only the right
+// margin is kept for it, and only where there is room.
 @media (min-width: 992px)
-    #content-cv:not(.has-script)
-        padding-inline: 5.5rem
-    // The Gleam page draws only the right-hand arrows.
-    #content-cv.has-script.has-pen
-        padding-right: 5.5rem
     #content-cv.has-pen
+        padding-right: 5.5rem
         svg.pen
             visibility: visible
         .pen-text
@@ -388,6 +377,45 @@ pre.timeline .tl
     .tag.is-none
         opacity: 0.5
         cursor: default
+
+// In print the PDF's language braces are drawn too, in the left margin,
+// unless a filter is on, and the strokes come out complete rather than
+// animated. The buttons and the filter controls go; the skill groups stay,
+// as in the PDF.
+@media print
+    @page
+        margin: 12mm
+    // The site-wide print margins above are for the posts; the page margin
+    // and the pen's own margins are enough here.
+    body#body-cv
+        margin: 0
+        font-size: 11pt
+    .container
+        max-width: none
+    h1.display-4
+        font-size: 2rem
+    // The chart at a size that fits the paper, its blocks in colour.
+    pre.timeline
+        overflow: visible
+        font-size: 0.72rem
+        .tl
+            print-color-adjust: exact
+    #content-cv.has-pen
+        padding-left: 4.5rem
+        padding-right: 5.5rem
+        svg.pen
+            visibility: visible
+        .pen-text
+            display: none
+    svg.pen
+        path
+            animation: none
+            stroke-dashoffset: 0
+        text
+            animation: none
+            opacity: 1
+    div.cv-cmds, #content-cv.is-interactive a.tl-cmd, pre.tl-status, .tl-tip, img[alt="blockscope-cv-analytics"]
+        display: none
 
 .tl-tip
     position: absolute

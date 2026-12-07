@@ -1,7 +1,7 @@
-//// Progressive enhancement of the CV at blockscope.com/cv/gleam: the page is
-//// the same HTML as /cv, and this script links the timeline blocks, their key
-//// letters and the work entries, shows the exact months of a block on hover,
-//// and filters the entries by technology or by kind of engagement.
+//// Progressive enhancement of the CV at blockscope.com/cv: this script links
+//// the timeline blocks, their key letters and the work entries, shows the
+//// exact months of a block on hover, and filters the entries by technology
+//// or by kind of engagement.
 ////
 //// Everything the script needs is in the markup: `data-id` ties a block, its
 //// key letter and its entry together, and `data-label`, `data-from` and
@@ -13,7 +13,8 @@
 //// Earlier line for C++.
 //// Entries of one client share a `data-client` and light together, and the
 //// repeat-client arrows of the PDF are drawn in the right margin from the
-//// same geometry as the plain CV's, following the filter.
+//// same geometry as the PDF's, following the filter. In print the PDF's
+//// language braces are drawn too, unless a filter is on.
 
 import gleam/float
 import gleam/int
@@ -70,17 +71,19 @@ fn enhance(root: Element) -> Nil {
     }
   })
   add_class(root, "has-pen")
-  draw_arrows(root)
-  on_fonts(fn() { draw_arrows(root) })
-  on_resize(fn() { draw_arrows(root) })
+  redraw()
+  on_fonts(redraw)
+  on_resize(redraw)
+  on_print(redraw)
 }
 
-// The pen arrows ------------------------------------------------------------
+// The pen -------------------------------------------------------------------
 
 /// Draw the repeat-client arrows and footnote into the page's pen overlay,
-/// skipping any whose entries a filter has hidden.
-@external(javascript, "./pen_ffi.mjs", "draw_arrows")
-fn draw_arrows(root: Element) -> Nil
+/// and the language braces too when asked, skipping any whose entries a
+/// filter has hidden.
+@external(javascript, "./pen_ffi.mjs", "draw_pen")
+fn draw_pen(root: Element, braces: Bool) -> Nil
 
 @external(javascript, "./pen_ffi.mjs", "on_fonts")
 fn on_fonts(f: fn() -> Nil) -> Nil
@@ -88,11 +91,25 @@ fn on_fonts(f: fn() -> Nil) -> Nil
 @external(javascript, "./pen_ffi.mjs", "on_resize")
 fn on_resize(f: fn() -> Nil) -> Nil
 
+/// Called as the page is laid out for printing and again after.
+@external(javascript, "./pen_ffi.mjs", "on_print")
+fn on_print(f: fn() -> Nil) -> Nil
+
+/// Whether the page is laid out for print at this moment.
+@external(javascript, "./pen_ffi.mjs", "is_printing")
+fn is_printing() -> Bool
+
+/// Draw the pen again after any change to what is showing or how wide it
+/// is: arrows only on screen, the braces too on paper unless a filter is on.
 fn redraw() -> Nil {
   case document.query_selector("#content-cv") {
-    Ok(root) -> draw_arrows(root)
+    Ok(root) -> draw_pen(root, is_printing() && !filtering())
     Error(Nil) -> Nil
   }
+}
+
+fn filtering() -> Bool {
+  all(".is-on") != []
 }
 
 // Linked highlighting and jumping -------------------------------------------

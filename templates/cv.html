@@ -7,16 +7,12 @@
         <title>CV - $title$</title>
         <link rel="stylesheet" href="/css/app.css" >
         $partial("templates/favicon.html")$
-        $if(script)$
-        <script type="module" src="$script$"></script>
-        $else$
-        <script type="module" src="/js/cv-pen.js"></script>
-        $endif$
+        <script type="module" src="/js/cv-gleam.js"></script>
     </head>
     <body id="body-cv">
         <div class="container">
             <div class="row">
-                <div id="content-cv"$if(script)$ class="has-script"$endif$ data-class:has-pen="$$pen.ok">
+                <div id="content-cv">
                     $body$
                     <hr/>
                     <footer>
