@@ -430,9 +430,11 @@ pre.timeline .tl
             font-size: 0.75em
     // One fixed width for every paper size, so that the pen measured
     // on the page before printing lands where the print lays it out.
+    // Narrow enough to sit inside a half-inch margin on A4, since a
+    // browser may print with wider margins than the page asks for.
     .container
         max-width: none
-        width: 194mm
+        width: 182mm
         padding: 0
         > .row
             margin: 0
@@ -466,7 +468,7 @@ pre.timeline .tl
 
 @media print
     @page
-        margin: 8mm
+        margin: 10mm
     +cv-print
 
 html.is-printing
