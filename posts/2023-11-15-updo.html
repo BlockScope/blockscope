@@ -110,12 +110,12 @@ from hackage or its own source repository. Distributing Updo as a Haskell
 package makes this easy.</p>
 <blockquote>
 <div class="sourceCode" id="cb1"><pre class="sourceCode Makefile"><code class="sourceCode makefile"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># project-files.mk</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION </span><span class="ch">?=</span><span class="st"> 1.0.0</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE </span><span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL </span><span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION</span> <span class="ch">?=</span><span class="st"> 1.0.0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE</span> <span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL</span> <span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dv">updo/Makefile:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    rm -rf updo</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>rm -rf updo</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    curl -sSL <span class="ch">${</span><span class="dt">UPDO_URL</span><span class="ch">}</span> | tar -xz</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    mv updo-* updo</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    chmod +x <span class="ch">$$</span>(grep -RIl <span class="st">'^#!'</span> updo)</span></code></pre></div>
@@ -159,13 +159,13 @@ configuration.</p>
 <blockquote>
 <div class="sourceCode" id="cb5"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Versions of GHC and stackage resolver, the ones we're on and the next</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ones we're upgrading to.</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION </span><span class="ch">?=</span><span class="st"> 9.2.7</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION </span><span class="ch">?=</span><span class="st"> lts-20.23</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION</span> <span class="ch">?=</span><span class="st"> 9.2.7</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION</span> <span class="ch">?=</span><span class="st"> lts-20.23</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># For the upgrade, pick a matching pair of ghc-version and stack</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># resolver.</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE </span><span class="ch">?=</span><span class="st"> 9.4.5</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE </span><span class="ch">?=</span><span class="st"> lts-21.4</span></span></code></pre></div>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE</span> <span class="ch">?=</span><span class="st"> 9.4.5</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE</span> <span class="ch">?=</span><span class="st"> lts-21.4</span></span></code></pre></div>
 </blockquote>
 <div class="note">
 <div class="title">
@@ -327,10 +327,10 @@ project in the root and then other projects for each compiler version that
 the project is tested against, either also in the root or in a folder. These
 will then be named by resolver or GHC version, e.g.
 <code>./stack/stack-8.6.5.yaml</code>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p><code>updo-1.0.0</code> doesn’t use a <a href="https://github.com/cabalism/updo/issues/9">default empty list</a>
+<li id="fn4"><p><code>updo-1.0.0</code> doesn’t use a <a href="##REF##empty-list-default">default empty list</a>
 when a configuration file is missing but that feature is in the works,
 implemented but not yet published.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p><code>updo-1.0.0</code> doesn’t use a <a href="https://github.com/cabalism/updo/issues/9">default empty list</a>
+<li id="fn5"><p><code>updo-1.0.0</code> doesn’t use a <a href="##REF##empty-list-default">default empty list</a>
 when a configuration file is missing but that feature is in the works,
 implemented but not yet published.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>
@@ -417,12 +417,12 @@ from hackage or its own source repository. Distributing Updo as a Haskell
 package makes this easy.</p>
 <blockquote>
 <div class="sourceCode" id="cb1"><pre class="sourceCode Makefile"><code class="sourceCode makefile"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># project-files.mk</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION </span><span class="ch">?=</span><span class="st"> 1.0.0</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE </span><span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL </span><span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION</span> <span class="ch">?=</span><span class="st"> 1.0.0</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE</span> <span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL</span> <span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dv">updo/Makefile:</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    rm -rf updo</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="er">    </span>rm -rf updo</span>
 <span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    curl -sSL <span class="ch">${</span><span class="dt">UPDO_URL</span><span class="ch">}</span> | tar -xz</span>
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    mv updo-* updo</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    chmod +x <span class="ch">$$</span>(grep -RIl <span class="st">'^#!'</span> updo)</span></code></pre></div>
@@ -466,13 +466,13 @@ configuration.</p>
 <blockquote>
 <div class="sourceCode" id="cb5"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Versions of GHC and stackage resolver, the ones we're on and the next</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="co"># ones we're upgrading to.</span></span>
-<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION </span><span class="ch">?=</span><span class="st"> 9.2.7</span></span>
-<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION </span><span class="ch">?=</span><span class="st"> lts-20.23</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION</span> <span class="ch">?=</span><span class="st"> 9.2.7</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION</span> <span class="ch">?=</span><span class="st"> lts-20.23</span></span>
 <span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="co"># For the upgrade, pick a matching pair of ghc-version and stack</span></span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a><span class="co"># resolver.</span></span>
-<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE </span><span class="ch">?=</span><span class="st"> 9.4.5</span></span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE </span><span class="ch">?=</span><span class="st"> lts-21.4</span></span></code></pre></div>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE</span> <span class="ch">?=</span><span class="st"> 9.4.5</span></span>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE</span> <span class="ch">?=</span><span class="st"> lts-21.4</span></span></code></pre></div>
 </blockquote>
 <div class="note">
 <div class="title">
@@ -634,10 +634,10 @@ project in the root and then other projects for each compiler version that
 the project is tested against, either also in the root or in a folder. These
 will then be named by resolver or GHC version, e.g.
 <code>./stack/stack-8.6.5.yaml</code>.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p><code>updo-1.0.0</code> doesn’t use a <a href="https://github.com/cabalism/updo/issues/9">default empty list</a>
+<li id="fn4"><p><code>updo-1.0.0</code> doesn’t use a <a href="##REF##empty-list-default">default empty list</a>
 when a configuration file is missing but that feature is in the works,
 implemented but not yet published.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p><code>updo-1.0.0</code> doesn’t use a <a href="https://github.com/cabalism/updo/issues/9">default empty list</a>
+<li id="fn5"><p><code>updo-1.0.0</code> doesn’t use a <a href="##REF##empty-list-default">default empty list</a>
 when a configuration file is missing but that feature is in the works,
 implemented but not yet published.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 </ol>

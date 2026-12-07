@@ -233,10 +233,10 @@ Completed 17 action(s).</code></pre>
 <p>Put stackage resolver and GHC version into <code>project-versions.mk</code><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, not
 bothering with separate upgrade versions for now. The process for adding an
 upgrade version is the same as for adding an initial current version.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION </span><span class="ch">?=</span><span class="st"> 9.4.7</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION </span><span class="ch">?=</span><span class="st"> lts-21.19</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE </span><span class="ch">?=</span><span class="st"> 9.4.7</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE </span><span class="ch">?=</span><span class="st"> lts-21.19</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION</span> <span class="ch">?=</span><span class="st"> 9.4.7</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION</span> <span class="ch">?=</span><span class="st"> lts-21.19</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE</span> <span class="ch">?=</span><span class="st"> 9.4.7</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE</span> <span class="ch">?=</span><span class="st"> lts-21.19</span></span></code></pre></div>
 </dd>
 </dl></li>
 <li><dl>
@@ -341,7 +341,7 @@ default template content.</p>
 <p>Note</p>
 </div>
 <p>The <code>dhall2stack</code> template is more complicated than the
-<code>dhall2config</code> template because everything generated goes into one
+<code>dhall2config</code> template<a href="##NOTE###">#</a> because everything generated goes into one
 <code>ghc-x.y.z.dhall2stack.yaml</code> file so it <strong>has to</strong> handle upgrades
 whereas the root <code>ghc-x.y.z-dhall2config.project</code> imports generated
 <code>project-config/pkgs/*.config</code> package groups indirectly through
@@ -408,9 +408,9 @@ the rest of the package depends on <code>3.11.*</code>.</p>
 <p>Add the entry and bootstrapping Updo makefile, <code>project-files.mk</code>:</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># project-files.mk</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># To use installed executables instead of *.hs scripts, set these to true.</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PKG_GROUPS_HS_EXE </span><span class="ch">?=</span><span class="st"> false</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_SORTED_HS_EXE </span><span class="ch">?=</span><span class="st"> false</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_UPGRADE_DONE_HS_EXE </span><span class="ch">?=</span><span class="st"> false</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PKG_GROUPS_HS_EXE</span> <span class="ch">?=</span><span class="st"> false</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_SORTED_HS_EXE</span> <span class="ch">?=</span><span class="st"> false</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_UPGRADE_DONE_HS_EXE</span> <span class="ch">?=</span><span class="st"> false</span></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span> project-versions.mk</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span> updo/Makefile</span>
@@ -433,11 +433,11 @@ the rest of the package depends on <code>3.11.*</code>.</p>
 <span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="ot">.INTERMEDIATE:</span><span class="dt"> ghc-</span><span class="ch">$(</span><span class="dt">GHC_VERSION</span><span class="ch">)</span><span class="dt">.</span><span class="ch">$(</span><span class="dt">STACK_VIA</span><span class="ch">)</span><span class="dt">.yaml</span></span>
 <span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="ot">.INTERMEDIATE:</span><span class="dt"> ghc-</span><span class="ch">$(</span><span class="dt">GHC_UPGRADE</span><span class="ch">)</span><span class="dt">.</span><span class="ch">$(</span><span class="dt">STACK_VIA</span><span class="ch">)</span><span class="dt">.yaml</span></span>
 <span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="dt">.DEFAULT_GOAL </span><span class="ch">:=</span><span class="st"> all</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="dt">.DEFAULT_GOAL</span> <span class="ch">:=</span><span class="st"> all</span></span>
 <span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION </span><span class="ch">?=</span><span class="st"> 1.0.0</span></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE </span><span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL </span><span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION</span> <span class="ch">?=</span><span class="st"> 1.0.0</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE</span> <span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL</span> <span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
 <span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="dv">updo/Makefile:</span></span>
 <span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>	rm -rf updo</span>
@@ -514,7 +514,7 @@ that we saved locally:</p>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>The Stack project fails to construct a build plan.</p>
+<li id="fn1"><p>The Stack project fails to construct a build plan<a href="##NOTE###">#</a>.</p>
 <pre class="pre"><code>$ stack build --test --no-run-tests --bench --no-run-benchmarks
 
 Warning: Ignoring cabal-install's bounds on
@@ -583,7 +583,7 @@ Error: [S-4804]
 <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>
 <li id="fn2"><p>The <code>project-versions.mk</code> filename is a convention we’ve used so far
 but you can use any name for this file.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><code>updo-1.0.0</code> doesn’t use a <a href="https://github.com/cabalism/updo/issues/9">default empty list</a>
+<li id="fn3"><p><code>updo-1.0.0</code> doesn’t use a <a href="##REF##empty-list-default">default empty list</a>
 when a configuration file is missing but that feature is in the works,
 implemented but not yet published.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p><code>dhall2caball</code> is not shown here as it’s very similar to <code>dhall2stack</code>.</p>
@@ -799,10 +799,10 @@ Completed 17 action(s).</code></pre>
 <p>Put stackage resolver and GHC version into <code>project-versions.mk</code><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>, not
 bothering with separate upgrade versions for now. The process for adding an
 upgrade version is the same as for adding an initial current version.</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION </span><span class="ch">?=</span><span class="st"> 9.4.7</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION </span><span class="ch">?=</span><span class="st"> lts-21.19</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE </span><span class="ch">?=</span><span class="st"> 9.4.7</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE </span><span class="ch">?=</span><span class="st"> lts-21.19</span></span></code></pre></div>
+<div class="sourceCode" id="cb6"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_VERSION</span> <span class="ch">?=</span><span class="st"> 9.4.7</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_VERSION</span> <span class="ch">?=</span><span class="st"> lts-21.19</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="dt">GHC_UPGRADE</span> <span class="ch">?=</span><span class="st"> 9.4.7</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="dt">STACKAGE_UPGRADE</span> <span class="ch">?=</span><span class="st"> lts-21.19</span></span></code></pre></div>
 </dd>
 </dl></li>
 <li><dl>
@@ -907,7 +907,7 @@ default template content.</p>
 <p>Note</p>
 </div>
 <p>The <code>dhall2stack</code> template is more complicated than the
-<code>dhall2config</code> template because everything generated goes into one
+<code>dhall2config</code> template<a href="##NOTE###">#</a> because everything generated goes into one
 <code>ghc-x.y.z.dhall2stack.yaml</code> file so it <strong>has to</strong> handle upgrades
 whereas the root <code>ghc-x.y.z-dhall2config.project</code> imports generated
 <code>project-config/pkgs/*.config</code> package groups indirectly through
@@ -974,9 +974,9 @@ the rest of the package depends on <code>3.11.*</code>.</p>
 <p>Add the entry and bootstrapping Updo makefile, <code>project-files.mk</code>:</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode makefile"><code class="sourceCode makefile"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="co"># project-files.mk</span></span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="co"># To use installed executables instead of *.hs scripts, set these to true.</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PKG_GROUPS_HS_EXE </span><span class="ch">?=</span><span class="st"> false</span></span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_SORTED_HS_EXE </span><span class="ch">?=</span><span class="st"> false</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_UPGRADE_DONE_HS_EXE </span><span class="ch">?=</span><span class="st"> false</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="dt">PKG_GROUPS_HS_EXE</span> <span class="ch">?=</span><span class="st"> false</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_SORTED_HS_EXE</span> <span class="ch">?=</span><span class="st"> false</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="dt">PKGS_UPGRADE_DONE_HS_EXE</span> <span class="ch">?=</span><span class="st"> false</span></span>
 <span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span> project-versions.mk</span>
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="kw">include</span> updo/Makefile</span>
@@ -999,11 +999,11 @@ the rest of the package depends on <code>3.11.*</code>.</p>
 <span id="cb14-25"><a href="#cb14-25" aria-hidden="true" tabindex="-1"></a><span class="ot">.INTERMEDIATE:</span><span class="dt"> ghc-</span><span class="ch">$(</span><span class="dt">GHC_VERSION</span><span class="ch">)</span><span class="dt">.</span><span class="ch">$(</span><span class="dt">STACK_VIA</span><span class="ch">)</span><span class="dt">.yaml</span></span>
 <span id="cb14-26"><a href="#cb14-26" aria-hidden="true" tabindex="-1"></a><span class="ot">.INTERMEDIATE:</span><span class="dt"> ghc-</span><span class="ch">$(</span><span class="dt">GHC_UPGRADE</span><span class="ch">)</span><span class="dt">.</span><span class="ch">$(</span><span class="dt">STACK_VIA</span><span class="ch">)</span><span class="dt">.yaml</span></span>
 <span id="cb14-27"><a href="#cb14-27" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="dt">.DEFAULT_GOAL </span><span class="ch">:=</span><span class="st"> all</span></span>
+<span id="cb14-28"><a href="#cb14-28" aria-hidden="true" tabindex="-1"></a><span class="dt">.DEFAULT_GOAL</span> <span class="ch">:=</span><span class="st"> all</span></span>
 <span id="cb14-29"><a href="#cb14-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION </span><span class="ch">?=</span><span class="st"> 1.0.0</span></span>
-<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE </span><span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
-<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL </span><span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
+<span id="cb14-30"><a href="#cb14-30" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_VERSION</span> <span class="ch">?=</span><span class="st"> 1.0.0</span></span>
+<span id="cb14-31"><a href="#cb14-31" aria-hidden="true" tabindex="-1"></a><span class="dt">HACKAGE</span> <span class="ch">:=</span><span class="st"> http://hackage.haskell.org/package</span></span>
+<span id="cb14-32"><a href="#cb14-32" aria-hidden="true" tabindex="-1"></a><span class="dt">UPDO_URL</span> <span class="ch">:=</span><span class="st"> </span><span class="ch">${</span><span class="dt">HACKAGE</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">/updo-</span><span class="ch">${</span><span class="dt">UPDO_VERSION</span><span class="ch">}</span><span class="st">.tar.gz</span></span>
 <span id="cb14-33"><a href="#cb14-33" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-34"><a href="#cb14-34" aria-hidden="true" tabindex="-1"></a><span class="dv">updo/Makefile:</span></span>
 <span id="cb14-35"><a href="#cb14-35" aria-hidden="true" tabindex="-1"></a>	rm -rf updo</span>
@@ -1080,7 +1080,7 @@ that we saved locally:</p>
 <section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
 <hr />
 <ol>
-<li id="fn1"><p>The Stack project fails to construct a build plan.</p>
+<li id="fn1"><p>The Stack project fails to construct a build plan<a href="##NOTE###">#</a>.</p>
 <pre class="pre"><code>$ stack build --test --no-run-tests --bench --no-run-benchmarks
 
 Warning: Ignoring cabal-install's bounds on
@@ -1149,7 +1149,7 @@ Error: [S-4804]
 <a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></li>
 <li id="fn2"><p>The <code>project-versions.mk</code> filename is a convention we’ve used so far
 but you can use any name for this file.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p><code>updo-1.0.0</code> doesn’t use a <a href="https://github.com/cabalism/updo/issues/9">default empty list</a>
+<li id="fn3"><p><code>updo-1.0.0</code> doesn’t use a <a href="##REF##empty-list-default">default empty list</a>
 when a configuration file is missing but that feature is in the works,
 implemented but not yet published.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
 <li id="fn4"><p><code>dhall2caball</code> is not shown here as it’s very similar to <code>dhall2stack</code>.</p>
