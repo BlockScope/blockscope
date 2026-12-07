@@ -401,14 +401,15 @@ pre.timeline .tl
             font-size: inherit
             margin-bottom: 0.2rem
         // The marks column beside the header lines must not stand taller
-        // than the lines, or it opens a gap below them.
+        // than the lines, or it opens a gap below them, nor carry the
+        // screen's pre padding, which makes it wide for one character.
         header table
             margin: 0
             td
                 padding: 0
             pre
                 margin: 0
-                padding-bottom: 0
+                padding: 0
                 font-size: 1em
                 line-height: 1.25
         p, ul, hr
