@@ -94,7 +94,12 @@ config :: Configuration
 config = defaultConfiguration{providerDirectory = "."}
 
 mkStatic :: FilePath -> Rules ()
-mkStatic template = do
+mkStatic = mkStaticWith "templates/about.html"
+
+-- | A static page wrapped first in the given article template, then in
+-- the page template.
+mkStaticWith :: FilePath -> FilePath -> Rules ()
+mkStaticWith article template = do
     -- SEE: https://aherrmann.github.io/programming/2016/01/31/jekyll-style-urls-with-hakyll/
     route $
         gsubRoute "static/" (const "")
@@ -103,7 +108,7 @@ mkStatic template = do
     compile $ do
         pandoc nullSyntaxes
             >>= saveSnapshot "body"
-            >>= loadAndApplyTemplate "templates/about.html" postCtx
+            >>= loadAndApplyTemplate (fromFilePath article) postCtx
             >>= loadAndApplyTemplate (fromFilePath $ template <.> ".html") postCtx
             >>= relativizeUrls
 
@@ -202,7 +207,8 @@ main = do
         -- SEE: https://groups.google.com/d/msg/hakyll/IhKmFO9vCIw/kC78nWp6CAAJ
         match "static/b.md" $ mkStatic "templates/blockscope"
         match "static/p.md" $ mkStatic "templates/philderbeast"
-        match "static/cv.md" $ mkStatic "templates/cv"
+        -- The CV header has no marks column; its one frame is the stack box.
+        match "static/cv.md" $ mkStaticWith "templates/cv-article.html" "templates/cv"
         cvRedirect
 
         match "static/projects/uom.md" $ do

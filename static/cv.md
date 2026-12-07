@@ -2,17 +2,20 @@
 title: Phil de Joux - Software Engineer
 subtitle: >-
     Independent contractor as Block Scope since 2003, remote throughout. Cabal maintainer.<br>
-    Functional programming in Haskell, F#, Elm, Dhall and Nix, after years of C# and C++.<br>
+    Functional programming, after years immersed in the imperative and object-oriented paradigms.<br>
     Build tooling, scientific models and web apps, from database schema to browser.<br>
     Studied mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
 ---
+<div class="stack-box">
+<p class="stack-head">Filter by any of these.</p>
 <p class="skills">
-<span class="stack"><code>[Haskell, F#, Elm, Dhall, Nix]</code></span>
-<span class="stack"><code>[C#, C++, Python, TypeScript]</code></span>
-<span class="stack"><code>[React, Reflex, D3.js, WPF]</code></span>
-<span class="stack"><code>[PostgreSQL, Timescale, SQL Server]</code></span>
-<span class="stack"><code>[Makefile, LaTeX, Z3, AWS]</code></span>
+<span class="stack"><span class="stack-label">Functional</span> <code>[Haskell, F#, Elm, Dhall, Nix]</code></span>
+<span class="stack"><span class="stack-label">Imperative</span> <code>[C#, C++, Python, TypeScript]</code></span>
+<span class="stack"><span class="stack-label">Presentation</span> <code>[React, Reflex, D3.js, WPF]</code></span>
+<span class="stack"><span class="stack-label">Database</span> <code>[PostgreSQL, Timescale, SQL Server]</code></span>
+<span class="stack"><span class="stack-label">Other</span> <code>[Makefile, LaTeX, Z3, AWS]</code></span>
 </p>
+</div>
 <div class="cv-cmds">
 <a href="/pdf/cv-phil-de-joux.pdf" role="button">`$> view --format=pdf`</a>  
 <a href="/pdf/cv-2-phil-de-joux.pdf" role="button">`$> view --format=pdf --pages=2`</a>  
