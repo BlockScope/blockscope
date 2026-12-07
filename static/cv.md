@@ -11,9 +11,9 @@ subtitle: >-
 <p class="skills">
 <span class="stack"><span class="stack-label">Functional</span> <code>[Haskell, F#, Elm, Dhall, Nix]</code></span>
 <span class="stack"><span class="stack-label">Imperative</span> <code>[C#, C++, Python, TypeScript]</code></span>
-<span class="stack"><span class="stack-label">Presentation</span> <code>[React, Reflex, D3.js, WPF]</code></span>
+<span class="stack"><span class="stack-label">Presentation</span> <code>[React, Reflex, Yesod, D3.js, WPF]</code></span>
 <span class="stack"><span class="stack-label">Database</span> <code>[PostgreSQL, Timescale, SQL Server]</code></span>
-<span class="stack"><span class="stack-label">Other</span> <code>[Makefile, LaTeX, Z3, AWS]</code></span>
+<span class="stack"><span class="stack-label">Other</span> <code>[Makefile, LaTeX, SMT, Z3, AWS]</code></span>
 </p>
 </div>
 <div class="cv-cmds">
@@ -29,19 +29,20 @@ Between client engagements: open source, R&amp;D, climbing and hiking.
 <ul>
 <li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
-  [**Cabal**](https://github.com/haskell/cabal) ☞ Most merged pull requests
-  and issues of any contributor, two years running.
+  [**Cabal**](https://github.com/haskell/cabal) ☞ Project configuration,
+  the Makefile, integration tests and how-to guides,
+  [by the numbers](https://github.com/haskell/cabal/graphs/contributors?from=2020-07-01).
 </li>
 <li data-id="updo-2023-07" data-tags="Haskell, Dhall, Makefile, Nix">
   <span class="updo">`υ` `†` ▩ </span><span class="date">`2022–now`</span>
-  [**Updo**](https://github.com/up-do/updo#readme) ☞ Haskell project
+  [**Updo**](https://github.com/up-do/updo#readme) ☞ Project
   generator. Converted [21 forked projects](https://github.com/up-do) to see
   how 2.0 must generalise.
 </li>
-<li data-id="blobs-2021-12" data-tags="Haskell, Z3">
+<li data-id="blobs-2021-12" data-tags="Haskell, SMT, Z3">
   <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
   [**Plugins for Blobs**](https://github.com/BlockScope/plugins-for-blobs)
-  ☞ Type check units of measure with SMT solving in Z3.
+  ☞ Type check units of measure, proving the equations with a solver.
 </li>
 <li data-id="flaretiming-2017-04" data-tags="Haskell, Reflex, LaTeX">
   <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
@@ -56,14 +57,14 @@ Between client engagements: open source, R&amp;D, climbing and hiking.
 <div class="work-history">
 <h2 class="work-section">↦ <a href="/"><strong>Block Scope</strong></a></h2>
 <ul>
-<li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell, Nix, PostgreSQL, AWS">
+<li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell, Yesod, Nix, PostgreSQL, AWS">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
-  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) <span class="pen-text">(repeat client)</span> ☞ Develop a new subsite for a Yesod web site.
+  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) <span class="pen-text">(repeat client)</span> ☞ Develop a new subsite for a reinsurance app.
 </li>
 <li data-id="fpcomplete-2022-07" data-client="fpcomplete" data-tags="Haskell, Dhall, Nix, PostgreSQL, Timescale, AWS">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
-  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) ☞ Maintain and progressively upgrade a large Haskell
-  codebase, writing [Updo](https://github.com/up-do/updo#readme) to generate
+  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) ☞ Progressively upgrade a large codebase,
+  writing [Updo](https://github.com/up-do/updo#readme) to generate
   its projects.
 </li>
 <li data-id="cit-2021-06" data-client="cit" data-tags="F#">
@@ -80,7 +81,7 @@ Between client engagements: open source, R&amp;D, climbing and hiking.
   [**Aqualinc Research**](http://www.aqualinc.co.nz) monitoring regulated
   water take and pollutant discharge ☞ Design a schema and migrate data.
   Expose web services over relational and time series data. Build web apps
-  for admins and farmers with D3.js alert-band plots and PDF reports.
+  for admins and farmers with alert-band plots and PDF reports.
 </li>
 <li data-id="cactus-2012-08" data-tags="C#">
   <span class="cactus">`C` `#` ▩ </span><span class="date">`2012–2013`</span>
@@ -105,7 +106,7 @@ Between client engagements: open source, R&amp;D, climbing and hiking.
   <span class="croplogic">`L` `$` ▩ </span><span class="date">`2008–2011`</span>
   **CropLogic** <span class="pen-text">(via ASP Design, repeat client)</span> ☞ Port and tune a crop
   simulation model with scientists. Ingest field and weather data from nine
-  providers across NZ, Australia and the US, with a WPF tool to administer
+  providers across NZ, Australia and the US, with a tool to administer
   them. Develop a website where growers set up soil, cultivar, irrigation and
   fertilizer and get predicted yields from async model runs, improving their
   water and nitrogen use. Later listed on the ASX.
