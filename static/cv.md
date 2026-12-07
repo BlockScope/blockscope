@@ -1,8 +1,8 @@
 ---
 title: Phil de Joux - Software Engineer
 subtitle: >-
-    Independent contractor as Block Scope since 2003, remote throughout. Cabal maintainer.<br>
-    Functional programming, after years immersed in the imperative and object-oriented paradigms.<br>
+    Independent contractor as <a href="/">Block Scope</a> since 2003, remote throughout. <a href="https://github.com/haskell/cabal">Cabal</a> maintainer.<br>
+    Functional programming, after immersion in the imperative and object-oriented paradigms.<br>
     Build tooling, scientific models and web apps, from database schema to browser.<br>
     Studied mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
 ---
@@ -12,8 +12,8 @@ subtitle: >-
 <span class="stack"><span class="stack-label">Functional</span> <code>[Haskell, F#, Elm, Dhall, Nix]</code></span>
 <span class="stack"><span class="stack-label">Imperative</span> <code>[C#, C++, Python, TypeScript]</code></span>
 <span class="stack"><span class="stack-label">Presentation</span> <code>[React, Reflex, Yesod, D3.js, WPF]</code></span>
-<span class="stack"><span class="stack-label">Database</span> <code>[PostgreSQL, Timescale, SQL Server]</code></span>
-<span class="stack"><span class="stack-label">Other</span> <code>[Makefile, LaTeX, SMT, Z3, AWS]</code></span>
+<span class="stack"><span class="stack-label">Database</span> <code>[PostgreSQL, Timescale, SQL Server, SQLite]</code></span>
+<span class="stack"><span class="stack-label">Other</span> <code>[Makefile, LaTeX, SMT, Z3, AWS, Azure]</code></span>
 </p>
 </div>
 <div class="cv-cmds">
@@ -22,14 +22,14 @@ subtitle: >-
 <a href="/" role="button">`$> exit`</a>
 </div>
 <div class="work-history">
-<h2 class="work-section">↦ Self-funded</h2>
+<h2 class="work-section">↦ <strong>Block Scope</strong> – Self-funded</h2>
 <p class="work-intro">
-Between client engagements: open source, R&amp;D, climbing and hiking.
+Between client engagements: open source, study, research and development.
 </p>
 <ul>
 <li data-id="cabal-2021-08" data-tags="Haskell, Makefile, Python">
   <span class="cabal">`λ` `†` ▩ </span><span class="date">`2021–now`</span>
-  [**Cabal**](https://github.com/haskell/cabal) ☞ Project configuration,
+  **Cabal** ☞ Project configuration,
   the Makefile, integration tests and how-to guides,
   [by the numbers](https://github.com/haskell/cabal/graphs/contributors?from=2020-07-01).
 </li>
@@ -42,7 +42,7 @@ Between client engagements: open source, R&amp;D, climbing and hiking.
 <li data-id="blobs-2021-12" data-tags="Haskell, SMT, Z3">
   <span class="blobs">`β` `†` ▩ </span><span class="date">`2021–2022`</span>
   [**Plugins for Blobs**](https://github.com/BlockScope/plugins-for-blobs)
-  ☞ Type check units of measure, proving the equations with a solver.
+  ☞ Compiler plugin to type check units of measure, proved by a solver.
 </li>
 <li data-id="flaretiming-2017-04" data-tags="Haskell, Reflex, LaTeX">
   <span class="flaretiming">`Δ` `†` ▩ </span><span class="date">`2017–2020`</span>
@@ -55,9 +55,9 @@ Between client engagements: open source, R&amp;D, climbing and hiking.
 </ul>
 </div>
 <div class="work-history">
-<h2 class="work-section">↦ <a href="/"><strong>Block Scope</strong></a></h2>
+<h2 class="work-section">↦ <strong>Block Scope</strong> – Client work</h2>
 <ul>
-<li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell, Yesod, Nix, PostgreSQL, AWS">
+<li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell, Yesod, Nix, PostgreSQL, SQLite, AWS">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
   [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) <span class="pen-text">(repeat client)</span> ☞ Develop a new subsite for a reinsurance app.
 </li>
@@ -98,7 +98,7 @@ Between client engagements: open source, R&amp;D, climbing and hiking.
   of Expert F# editions [3](https://www.apress.com/us/book/9781430246503)
   and [4](https://www.apress.com/us/book/9781484207413).
 </li>
-<li data-id="travieo-2011-08" data-tags="F#">
+<li data-id="travieo-2011-08" data-tags="F#, Azure">
   <span class="travieo">`V` `#` ▩ </span><span class="date">`2011–2015`</span>
   [**Travieo**](http://www.travieo.com) ☞ Develop a travel booking website.
 </li>
