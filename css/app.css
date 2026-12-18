@@ -22527,6 +22527,14 @@ blockquote footer:before {
   color: #808080;
 }
 
+.minor {
+  color: #808080;
+}
+
+.date.tl-dark {
+  color: inherit;
+}
+
 .trip,
 .trip > code {
   color: #808080;
