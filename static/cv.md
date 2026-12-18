@@ -2,10 +2,10 @@
 title: Phil de Joux - Software Engineer
 interactive: true
 subtitle: >-
-    Independent contractor as <a href="/">Block Scope</a> since 2003, remote throughout. <a href="https://github.com/haskell/cabal">Cabal</a> maintainer.<br>
+    Independent developer, through my own company <a href="/">Block Scope</a>, since 2003, remote throughout. <a href="https://github.com/haskell/cabal">Cabal</a> maintainer.<br>
     Functional programming, after immersion in the imperative and object-oriented paradigms.<br>
     Build tooling, scientific models and web apps, from database schema to browser.<br>
-    Studied mathematical modelling (BSc Hons), computer graphics and medicine to fourth year.
+    Studied mathematical modelling (BSc Hons) and computer graphics.
 ---
 <div class="stack-box">
 <p class="stack-head">Filter by any of these.</p>
@@ -62,13 +62,16 @@ Between client engagements: open source, study, research and development.
 <ul>
 <li data-id="fpcomplete-2025-01" data-client="fpcomplete" data-tags="Haskell, Yesod, Nix, PostgreSQL, SQLite, AWS">
   <span class="fpcomplete">`Y` `$` ▩ </span><span class="date">`2025`</span>
-  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) <span class="pen-text">(repeat client)</span> ☞ Develop a new subsite for a reinsurance app.
+  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) <span class="pen-text">(repeat client)</span> ☞ In a team of three,
+  bring an acquired startup's features into a reinsurance app as a new subsite,
+  reporting to its founder. Delivered on time.
 </li>
 <li data-id="fpcomplete-2022-07" data-client="fpcomplete" data-tags="Haskell, Dhall, Nix, PostgreSQL, Timescale, AWS">
   <span class="fpcomplete">`U` `$` ▩ </span><span class="date">`2022–2023`</span>
-  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) ☞ Progressively upgrade a large codebase,
-  writing [Updo](https://github.com/up-do/updo#readme) to generate
-  its projects.
+  [**FP Complete**](https://jappeace-sloth.github.io/fpcomplete-haskell-posts/) ☞ Invent
+  [Updo](https://github.com/up-do/updo#readme) to upgrade a codebase of 375
+  packages with 1000 dependencies. The first upgrade took months. The next,
+  asked for at once and with fewer breaking changes, took weeks.
 </li>
 <li data-id="cit-2021-06" data-client="cit" data-tags="F#">
   <span class="cit">`C` `$` ▩ </span><span class="date">`2021`</span>
@@ -82,42 +85,42 @@ Between client engagements: open source, study, research and development.
 <li data-id="aqualinc-2014-02" data-tags="F#, TypeScript, React, Elm, Haskell, D3.js, SQL Server, LaTeX">
   <span class="aqualinc">`A` `$` ▩ </span><span class="date">`2014–2017`</span>
   [**Aqualinc Research**](http://www.aqualinc.co.nz) monitoring regulated
-  water take and pollutant discharge ☞ Design a schema and migrate data.
-  Expose web services over relational and time series data. Build web apps
-  for admins and farmers with alert-band plots and PDF reports.
+  water take and pollutant discharge ☞ Build web apps for admins and farmers
+  with alert-band plots and PDF reports. Design a schema and migrate data.
+  Expose web services over relational and time series data.
 </li>
 <li data-id="cactus-2012-08" data-tags="C#">
   <span class="cactus">`C` `#` ▩ </span><span class="date">`2012–2013`</span>
-  [**Cactus**](https://www.cactusoutdoor.co.nz/) ☞ Scope a production
-  planning upgrade for the factory.
+  [**Cactus**](https://www.cactusoutdoor.co.nz/) <span class="minor">☞ Scope a production
+  planning upgrade for the factory.</span>
 </li>
 <li data-id="tagly-2012-07" data-tags="F#">
   <span class="tagly">`G` `$` ▩ </span><span class="date">`2012`</span>
-  **Tagly** ☞ Develop server and browser components of a live feed.
+  **Tagly**, a startup ☞ As an employee, develop server and browser
+  components of a live feed.
 </li>
 <li data-id="apress-2012-06" data-tags="F#">
   <span class="apress">`P` `#` ▩ </span><span class="date">`2012–2015`</span>
-  [**Apress**](https://www.apress.com) <span class="pen-text">(repeat client)</span> ☞ Technical review
+  [**Apress**](https://www.apress.com) <span class="pen-text">(repeat client)</span> <span class="minor">☞ Technical review
   of Expert F# editions [3](https://www.apress.com/us/book/9781430246503)
-  and [4](https://www.apress.com/us/book/9781484207413).
+  and [4](https://www.apress.com/us/book/9781484207413).</span>
 </li>
 <li data-id="travieo-2011-08" data-tags="F#, Azure">
   <span class="travieo">`V` `#` ▩ </span><span class="date">`2011–2015`</span>
-  [**Travieo**](http://www.travieo.com) ☞ Develop a travel booking website.
+  [**Travieo**](http://www.travieo.com) <span class="minor">☞ Develop a travel booking website.</span>
 </li>
 <li data-id="croplogic-2008-01" data-client="asp-design" data-tags="C#, WPF">
   <span class="croplogic">`L` `$` ▩ </span><span class="date">`2008–2011`</span>
-  **CropLogic** <span class="pen-text">(via ASP Design, repeat client)</span> ☞ Port and tune a crop
-  simulation model with scientists. Ingest field and weather data from nine
-  providers across NZ, Australia and the US, with a tool to administer
-  them. Develop a website where growers set up soil, cultivar, irrigation and
-  fertilizer and get predicted yields from async model runs, improving their
-  water and nitrogen use. Later listed on the ASX.
+  **CropLogic**, an incubated startup commercialising research to help NZ
+  farmers <span class="pen-text">(via ASP Design, repeat client)</span> ☞ Port and tune a crop
+  model with scientists. Ingest field and weather data from 9 providers
+  across NZ, AU & US. Develop a website for potato growers to sustain yield
+  while cutting water and nitrogen costs. Later listed on the ASX.
 </li>
 <li data-id="waimak-2007-12" data-client="asp-design" data-tags="C#">
   <span class="waimak">`D` `#` ▩ </span><span class="date">`2007–2011`</span>
-  [**Waimakariri District Council**](http://www.waimakariri.govt.nz) <span class="pen-text">(via ASP Design)</span> ☞ Automate
-  public submissions and hearing scheduling.
+  [**Waimakariri District Council**](http://www.waimakariri.govt.nz) <span class="pen-text">(via ASP Design)</span> <span class="minor">☞ Automate
+  public submissions and hearing scheduling.</span>
 </li>
 <li data-id="nutricentre-2003-07" data-client="asp-design" data-tags="C#">
   <span class="nutricentre">`N` `$` ▩ </span><span class="date">`2003–2008`</span>
@@ -126,9 +129,9 @@ Between client engagements: open source, study, research and development.
 </li>
 <li data-id="niwa-2003-06" data-tags="C#">
   <span class="niwa">`W` `#` ▩ </span><span class="date">`2003–2007`</span>
-  [**NIWA**](http://www.niwa.co.nz) ☞ Develop
+  [**NIWA**](http://www.niwa.co.nz) <span class="minor">☞ Develop
   [EDENZ](https://niwa.co.nz/lakes/freshwater-update/no24-2007/edenz-accessing-historical-data),
-  a website for publishing environmental time series data.
+  a website for publishing environmental time series data.</span>
 </li>
 </ul>
 </div>
@@ -138,10 +141,10 @@ Between client engagements: open source, study, research and development.
 <a href="http://www.trimble.com"><strong>Trimble</strong></a>, then video
 search, security and asm-to-C migration products.
 </p>
-<pre class="timeline"><code><span class="date">†=self-funded (</span><span class="flaretiming" data-id="flaretiming-2017-04">Δ</span><span class="cabal" data-id="cabal-2021-08">λ</span><span class="blobs" data-id="blobs-2021-12">β</span><span class="updo" data-id="updo-2023-07">υ</span><span class="date">)</span>                                                          <span class="tl cabal" style="width:22ch" data-id="cabal-2021-08" data-label="Cabal" data-from="2021/08" data-to="now"></span>
-<span class="date">†</span>                                                            <span class="tl flaretiming" style="width:15ch" data-id="flaretiming-2017-04" data-label="Flare Timing" data-from="2017/04" data-to="2020/12"></span>   <span class="tl blobs" style="width:2ch" data-id="blobs-2021-12" data-label="Plugins for Blobs" data-from="2021/12" data-to="2022/03"></span>     <span class="tl updo" style="width:14ch" data-id="updo-2023-07" data-label="Updo" data-from="2023/07" data-to="now"></span>
-<span class="date">$=full-time (</span><span class="nutricentre" data-id="nutricentre-2003-07">N</span><span class="croplogic" data-id="croplogic-2008-01">L</span><span class="tagly" data-id="tagly-2012-07">G</span><span class="aqualinc" data-id="aqualinc-2014-02">A</span><span class="cit" data-id="cit-2021-02">C</span><span class="fpcomplete" data-id="fpcomplete-2022-07">U</span><span class="fpcomplete" data-id="fpcomplete-2025-01">Y</span><span class="date">)</span>   <span class="tl croplogic" style="width:15ch" data-id="croplogic-2008-01" data-label="CropLogic" data-from="2008/01" data-to="2011/08"></span>
-<span class="date">$</span>     <span class="tl nutricentre" style="width:20ch" data-id="nutricentre-2003-07" data-label="NutriCentre" data-from="2003/07" data-to="2008/05"></span>                <span class="tl tagly" style="width:2ch" data-id="tagly-2012-07" data-label="Tagly" data-from="2012/07" data-to="2012/12"></span>    <span class="tl aqualinc" style="width:14ch" data-id="aqualinc-2014-02" data-label="Aqualinc Research" data-from="2014/02" data-to="2017/04"></span>              <span class="tl cit" style="width:1ch" data-id="cit-2021-02" data-label="Compositional IT" data-from="2021/02" data-to="2021/03"></span><span class="tl cit" style="width:3ch" data-id="cit-2021-06" data-label="Compositional IT" data-from="2021/06" data-to="2021/10"></span>  <span class="tl fpcomplete" style="width:5ch" data-id="fpcomplete-2022-07" data-label="FP Complete" data-from="2022/07" data-to="2023/08"></span>     <span class="tl fpcomplete" style="width:2ch" data-id="fpcomplete-2025-01" data-label="FP Complete" data-from="2025/01" data-to="2025/06"></span>
+<pre class="timeline"><code><span class="date tl-dark">†=self-funded (</span><span class="flaretiming" data-id="flaretiming-2017-04">Δ</span><span class="cabal" data-id="cabal-2021-08">λ</span><span class="blobs" data-id="blobs-2021-12">β</span><span class="updo" data-id="updo-2023-07">υ</span><span class="date tl-dark">)</span>                                                          <span class="tl cabal" style="width:22ch" data-id="cabal-2021-08" data-label="Cabal" data-from="2021/08" data-to="now"></span>
+<span class="date tl-dark">†</span>                                                            <span class="tl flaretiming" style="width:15ch" data-id="flaretiming-2017-04" data-label="Flare Timing" data-from="2017/04" data-to="2020/12"></span>   <span class="tl blobs" style="width:2ch" data-id="blobs-2021-12" data-label="Plugins for Blobs" data-from="2021/12" data-to="2022/03"></span>     <span class="tl updo" style="width:14ch" data-id="updo-2023-07" data-label="Updo" data-from="2023/07" data-to="now"></span>
+<span class="date tl-dark">$=full-time (</span><span class="nutricentre" data-id="nutricentre-2003-07">N</span><span class="croplogic" data-id="croplogic-2008-01">L</span><span class="tagly" data-id="tagly-2012-07">G</span><span class="aqualinc" data-id="aqualinc-2014-02">A</span><span class="cit" data-id="cit-2021-02">C</span><span class="fpcomplete" data-id="fpcomplete-2022-07">U</span><span class="fpcomplete" data-id="fpcomplete-2025-01">Y</span><span class="date tl-dark">)</span>   <span class="tl croplogic" style="width:15ch" data-id="croplogic-2008-01" data-label="CropLogic" data-from="2008/01" data-to="2011/08"></span>
+<span class="date tl-dark">$</span>     <span class="tl nutricentre" style="width:20ch" data-id="nutricentre-2003-07" data-label="NutriCentre" data-from="2003/07" data-to="2008/05"></span>                <span class="tl tagly" style="width:2ch" data-id="tagly-2012-07" data-label="Tagly" data-from="2012/07" data-to="2012/12"></span>    <span class="tl aqualinc" style="width:14ch" data-id="aqualinc-2014-02" data-label="Aqualinc Research" data-from="2014/02" data-to="2017/04"></span>              <span class="tl cit" style="width:1ch" data-id="cit-2021-02" data-label="Compositional IT" data-from="2021/02" data-to="2021/03"></span><span class="tl cit" style="width:3ch" data-id="cit-2021-06" data-label="Compositional IT" data-from="2021/06" data-to="2021/10"></span>  <span class="tl fpcomplete" style="width:5ch" data-id="fpcomplete-2022-07" data-label="FP Complete" data-from="2022/07" data-to="2023/08"></span>     <span class="tl fpcomplete" style="width:2ch" data-id="fpcomplete-2025-01" data-label="FP Complete" data-from="2025/01" data-to="2025/06"></span>
 <span class="date">#=part-time (</span><span class="niwa" data-id="niwa-2003-06">W</span><span class="waimak" data-id="waimak-2007-12">D</span><span class="travieo" data-id="travieo-2011-08">V</span><span class="apress" data-id="apress-2012-06">P</span><span class="cactus" data-id="cactus-2012-08">C</span><span class="date">)</span>                       <span class="tl cactus" style="width:3ch" data-id="cactus-2012-08" data-label="Cactus" data-from="2012/08" data-to="2013/02"></span>
 <span class="date">#</span>                                     <span class="tl travieo" style="width:18ch" data-id="travieo-2011-08" data-label="Travieo" data-from="2011/08" data-to="2015/10"></span>
 <span class="date">#</span>    <span class="tl niwa" style="width:18ch" data-id="niwa-2003-06" data-label="NIWA" data-from="2003/06" data-to="2007/07"></span><span class="tl waimak" style="width:15ch" data-id="waimak-2007-12" data-label="Waimakariri District Council" data-from="2007/12" data-to="2011/04"></span>   <span class="tl apress" style="width:15ch" data-id="apress-2012-06" data-label="Apress" data-from="2012/06" data-to="2015/11"></span>
